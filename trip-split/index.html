@@ -467,6 +467,9 @@
             <div id="resPerPersonAvg" class="hero-sub">共 0 筆紀錄・人均消費 HK$0</div>
           </div>
 
+          <!-- Interactive Member Paid Share Donut Chart -->
+          <div id="tripDonutHost"></div>
+
           <div class="section-title">
             <span>最簡轉帳清數方案（PayMe 或 FPS）</span>
             <span id="transferCountBadge" class="status-pill">0 筆轉帳</span>
@@ -773,6 +776,24 @@
         els.heroLiveTransfers.textContent = transfers.length === 0 ? '已完全平帳' : `${transfers.length} 筆轉帳搞掂`;
       }
       els.resPerPersonAvg.textContent = `共 ${state.expenses.length} 筆紀錄・人均消費約 HK$${fmt(perPerson)}`;
+
+      if (window.renderDonutChart) {
+        const palette = ['#1d5b52', '#d48b29', '#3d6b82', '#9e2a22', '#7a6a58', '#52796f'];
+        const memberSegs = state.members.map((m, idx) => ({
+          label: `${m} 已墊支`,
+          value: Math.round(paid[m] * 10) / 10,
+          displayValue: `HK$${fmtDec(paid[m])}`,
+          color: palette[idx % palette.length]
+        }));
+        window.renderDonutChart(document.getElementById('tripDonutHost'), {
+          title: '各旅伴墊支比例圖',
+          meta: `總計 HK$${fmt(totalHkd)}`,
+          centerLabel: '人均應攤',
+          centerValue: `HK$${fmt(perPerson)}`,
+          centerSub: `${state.expenses.length} 筆消費`,
+          segments: memberSegs
+        });
+      }
 
       els.transferCountBadge.textContent = `${transfers.length} 筆轉帳`;
       if (transfers.length === 0) {

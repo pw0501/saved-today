@@ -362,10 +362,18 @@ body.menu-open .mobile-drawer-link {
   color: var(--text-on-dark-muted);
 }
 
-/* Layout Container */
+/* Layout Container (leaves generous left/right gutters for floral-lattice side patterns) */
 .container {
-  max-width: 1200px;
+  max-width: 1060px;
   margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1140px;
+  }
 }
 
 /* Editorial Photo Hero (Top Interface) */
@@ -641,7 +649,7 @@ body.menu-open .mobile-drawer-link {
 /* Asymmetric Calculator Grid */
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-300);
 }
 
@@ -653,12 +661,14 @@ body.menu-open .mobile-drawer-link {
   }
 }
 
-/* Tactile Sheets (no generic border+shadow+white combo everywhere) */
+/* Tactile Elevated Cards */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--rad-24);
   padding: var(--sp-300);
+  box-shadow: 0 10px 28px rgba(24, 24, 24, 0.06), 0 2px 6px rgba(24, 24, 24, 0.04);
+  min-width: 0;
 }
 
 @media (min-width: 768px) {
@@ -684,7 +694,7 @@ body.menu-open .mobile-drawer-link {
   margin: var(--sp-300) 0;
 }
 
-/* Form Controls */
+/* Form Controls with Tactile Input Shadows */
 .field {
   margin-bottom: var(--sp-200);
 }
@@ -741,18 +751,26 @@ input[type="text"],
 input[type="number"],
 select {
   width: 100%;
-  padding: var(--sp-100);
+  padding: var(--sp-100) var(--sp-200);
   font-size: 16px;
   line-height: 24px;
   font-weight: 500;
   color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: var(--surface);
+  border: 1px solid rgba(24, 24, 24, 0.16);
   border-radius: var(--rad-8);
+  box-shadow: 0 3px 8px rgba(24, 24, 24, 0.08), 0 1px 2px rgba(24, 24, 24, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   outline: none;
-  transition: border-color 300ms var(--ease-weighted), background-color 300ms var(--ease-weighted), box-shadow 300ms var(--ease-weighted);
+  transition: border-color 300ms var(--ease-weighted), background-color 300ms var(--ease-weighted), box-shadow 300ms var(--ease-weighted), transform 300ms var(--ease-weighted);
   font-variant-numeric: tabular-nums;
   font-family: var(--font-main);
+}
+
+input[type="text"]:hover,
+input[type="number"]:hover,
+select:hover {
+  border-color: rgba(24, 24, 24, 0.30);
+  box-shadow: 0 5px 14px rgba(24, 24, 24, 0.11), 0 2px 4px rgba(24, 24, 24, 0.06);
 }
 
 input[type="number"] {
@@ -764,7 +782,7 @@ input[type="number"]:focus,
 select:focus {
   border-color: var(--primary);
   background: var(--surface);
-  box-shadow: 0 0 0 3px rgba(29, 91, 82, 0.14);
+  box-shadow: 0 6px 16px rgba(29, 91, 82, 0.15), 0 0 0 3px rgba(29, 91, 82, 0.14);
 }
 
 input[type="range"] {
@@ -787,6 +805,7 @@ input[type="range"] {
   display: flex;
   flex-direction: column;
   gap: var(--sp-200);
+  min-width: 0;
 }
 
 .hero-box {
@@ -1376,4 +1395,314 @@ a.tool-photo-card:hover .tool-card-media img {
   .hero-media:hover .hero-photo-inner img {
     transform: none;
   }
+}
+
+/* Left & Right Hong Kong Begonia Lattice Decorative Side Patterns (海棠花窗紋) */
+.page-side-pattern {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 148px;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z' stroke='%231d5b52' stroke-opacity='0.14' stroke-width='1'/%3E%3Crect x='12' y='12' width='56' height='56' rx='10' stroke='%238a5a19' stroke-opacity='0.11' stroke-width='0.9'/%3E%3Cpath d='M40 22 A9 9 0 0 1 58 40 A9 9 0 0 1 40 58 A9 9 0 0 1 22 40 A9 9 0 0 1 40 22 Z' stroke='%231d5b52' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Ccircle cx='40' cy='40' r='4' stroke='%238a5a19' stroke-opacity='0.22' stroke-width='1.1'/%3E%3Ccircle cx='0' cy='0' r='6' stroke='%231d5b52' stroke-opacity='0.15' stroke-width='1'/%3E%3Ccircle cx='80' cy='0' r='6' stroke='%231d5b52' stroke-opacity='0.15' stroke-width='1'/%3E%3Ccircle cx='0' cy='80' r='6' stroke='%231d5b52' stroke-opacity='0.15' stroke-width='1'/%3E%3Ccircle cx='80' cy='80' r='6' stroke='%231d5b52' stroke-opacity='0.15' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.page-side-pattern.left {
+  left: 0;
+  border-right: 1px solid rgba(29, 91, 82, 0.10);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 62%, rgba(0, 0, 0, 0.08) 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 62%, rgba(0, 0, 0, 0.08) 100%);
+}
+
+.page-side-pattern.right {
+  right: 0;
+  border-left: 1px solid rgba(29, 91, 82, 0.10);
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 62%, rgba(0, 0, 0, 0.08) 100%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 62%, rgba(0, 0, 0, 0.08) 100%);
+}
+
+@media (min-width: 1440px) {
+  .page-side-pattern {
+    width: 220px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .page-side-pattern {
+    width: 56px;
+    opacity: 0.65;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-side-pattern {
+    width: 14px;
+    opacity: 0.45;
+    border: none;
+  }
+}
+
+/* Interactive Donut Chart Component */
+.donut-panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--rad-16);
+  padding: var(--sp-200);
+  margin-bottom: var(--sp-200);
+}
+
+.donut-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-100);
+  margin-bottom: var(--sp-200);
+}
+
+.donut-panel-title {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.donut-panel-meta {
+  font-family: var(--font-num);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
+}
+
+.donut-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-200);
+  align-items: center;
+}
+
+.donut-stage {
+  position: relative;
+  width: 192px;
+  height: 192px;
+  margin: var(--sp-50) auto;
+  flex-shrink: 0;
+}
+
+.donut-svg {
+  width: 192px;
+  height: 192px;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 4px 10px rgba(24, 24, 24, 0.08));
+}
+
+.donut-track {
+  fill: none;
+  stroke: var(--surface-muted);
+  stroke-width: 24;
+}
+
+.donut-arc {
+  fill: none;
+  stroke-width: 24;
+  cursor: pointer;
+  transition: stroke-width 250ms var(--ease-weighted), opacity 250ms var(--ease-weighted), stroke-dasharray 500ms var(--ease-weighted), stroke-dashoffset 500ms var(--ease-weighted);
+}
+
+.donut-arc.is-active {
+  stroke-width: 28;
+}
+
+.donut-arc.is-dimmed {
+  opacity: 0.42;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  background: var(--surface);
+  border-radius: var(--rad-full);
+  box-shadow: inset 0 1px 3px rgba(24, 24, 24, 0.06);
+  padding: var(--sp-75);
+}
+
+.donut-center-label {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.donut-center-val {
+  font-family: var(--font-num);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  margin-top: var(--sp-25);
+}
+
+.donut-center-sub {
+  font-family: var(--font-num);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--primary);
+  font-weight: 600;
+  margin-top: var(--sp-25);
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-75);
+}
+
+.donut-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-100);
+  padding: var(--sp-75) var(--sp-100);
+  border-radius: var(--rad-8);
+  background: var(--surface);
+  border: 1px solid rgba(24, 24, 24, 0.07);
+  box-shadow: 0 1px 3px rgba(24, 24, 24, 0.04);
+  cursor: pointer;
+  transition: border-color 250ms var(--ease-weighted), transform 250ms var(--ease-weighted), box-shadow 250ms var(--ease-weighted);
+}
+
+.donut-legend-row:hover,
+.donut-legend-row.is-active {
+  border-color: var(--border-strong);
+  transform: translateX(2px);
+  box-shadow: 0 3px 8px rgba(24, 24, 24, 0.07);
+}
+
+.donut-legend-left {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-75);
+  min-width: 0;
+}
+
+.donut-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--rad-4);
+  flex-shrink: 0;
+}
+
+.donut-legend-name {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.donut-legend-pct {
+  font-family: var(--font-num);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg);
+  padding: 2px 6px;
+  border-radius: var(--rad-4);
+  flex-shrink: 0;
+}
+
+.donut-legend-val {
+  font-family: var(--font-num);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Amortization & Data Schedule Table */
+.schedule-card {
+  margin-top: var(--sp-400);
+}
+
+.schedule-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-200);
+  margin-bottom: var(--sp-200);
+}
+
+.schedule-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--rad-12);
+  background: var(--surface);
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: right;
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: var(--sp-100) var(--sp-200);
+  white-space: nowrap;
+}
+
+.schedule-table th:first-child,
+.schedule-table td:first-child {
+  text-align: left;
+}
+
+.schedule-table thead th {
+  background: var(--bg);
+  color: var(--text-sec);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+.schedule-table tbody td {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid rgba(24, 24, 24, 0.06);
+}
+
+.schedule-table tbody tr:nth-child(even) {
+  background: rgba(245, 243, 238, 0.45);
+}
+
+.schedule-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.schedule-bar-cell {
+  min-width: 110px;
+}
+
+.schedule-mini-bar {
+  display: flex;
+  height: 6px;
+  border-radius: var(--rad-full);
+  overflow: hidden;
+  background: var(--surface-soft);
 }

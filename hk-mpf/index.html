@@ -327,7 +327,10 @@
           <div id="resRetireTotal" class="retire-big">HK$0</div>
           <div id="resRetireSub" class="retire-sub">其中 TVC 自願供款及複息額外貢獻計算中</div>
 
-          <div id="retireBar" class="split-bar" aria-label="退休結餘組成比例"></div>
+          <!-- Interactive 65-Age MPF Portfolio Donut Chart -->
+          <div id="mpfDonutHost"></div>
+
+          <div id="retireBar" class="split-bar" aria-label="退休結餘組成比例" style="display:none;"></div>
           <div class="split-legend">
             <span class="legend-item"><span class="legend-dot" style="background:#1d5b52;"></span>現有結餘及強制供款滾存</span>
             <span class="legend-item"><span class="legend-dot" style="background:#b47828;"></span>TVC 額外滾存</span>
@@ -602,6 +605,25 @@
         <div class="split-seg" style="width:${basePct}%;background:#1d5b52;"></div>
         <div class="split-seg" style="width:${tvcPct}%;background:#b47828;"></div>
       `;
+
+      if (window.renderDonutChart) {
+        const fvExisting = futureValue(existing, 0, retPct, yearsLeft);
+        const fvEmp = futureValue(0, empMonthly, retPct, yearsLeft);
+        const fvEr = futureValue(0, erMonthly, retPct, yearsLeft);
+        window.renderDonutChart(document.getElementById('mpfDonutHost'), {
+          title: '65 歲強積金資產來源分佈',
+          meta: `年化 ${retPct.toFixed(1)}% · ${yearsLeft} 年`,
+          centerLabel: '預計總結餘',
+          centerValue: fvTotal >= 1000000 ? `HK$${(fvTotal / 1000000).toFixed(2)}M` : `HK$${fmt(fvTotal)}`,
+          centerSub: `慳稅 HK$${fmt(taxSaved)}/年`,
+          segments: [
+            { label: '現有結餘滾存', value: Math.round(fvExisting), color: '#7a6a58' },
+            { label: '僱員強制供款滾存', value: Math.round(fvEmp), color: '#1d5b52' },
+            { label: '僱主強制供款滾存', value: Math.round(fvEr), color: '#3d6b82' },
+            { label: 'TVC 自願供款滾存', value: Math.round(fvTvc), color: '#d48b29' }
+          ]
+        });
+      }
 
       const goalTarget = tvc > 0 ? tvc : 60000;
       els.syncTvcGoalLink.href = `../?goal=${encodeURIComponent('今年TVC扣稅供款')}&target=${goalTarget}&monthly=${Math.max(1000, Math.round(goalTarget / 10))}&currency=HKD`;

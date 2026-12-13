@@ -281,6 +281,9 @@
             <div id="resNormalMonthPay" class="hero-sub">平時出糧實收（含OT、扣MPF、未扣稅）：HK$0</div>
           </div>
 
+          <!-- Interactive Annual Income Allocation Donut Chart -->
+          <div id="salaryDonutHost"></div>
+
           <div class="mini-grid">
             <div class="mini-stat">
               <div class="mini-label">2026/27 預計全年薪俸稅</div>
@@ -595,6 +598,25 @@
         <div class="income-seg" style="width:${(annualMpf / denom) * 100}%;background:#b47828;"></div>
         <div class="income-seg" style="width:${(annualTax / denom) * 100}%;background:#9e2a22;"></div>
       `;
+
+      if (window.renderDonutChart) {
+        const annualOtGross = monthlyOtPay * 12;
+        const netOtPart = Math.min(annualNet, annualOtGross);
+        const netBasePart = Math.max(0, annualNet - netOtPart);
+        window.renderDonutChart(document.getElementById('salaryDonutHost'), {
+          title: '全年總收入去向結構',
+          meta: `總年薪 HK$${fmt(annualGross)}`,
+          centerLabel: '稅後月均實收',
+          centerValue: `HK$${fmt(netMonthlyAvg)}`,
+          centerSub: `實際稅率 ${avgTaxPct}%`,
+          segments: [
+            { label: '稅後底薪及花紅', value: Math.round(netBasePart), color: '#1d5b52' },
+            { label: '加班補水實收', value: Math.round(netOtPart), color: '#3d6b82' },
+            { label: '僱員強制 MPF', value: Math.round(annualMpf), color: '#d48b29' },
+            { label: '2026/27 薪俸稅', value: Math.round(annualTax), color: '#9e2a22' }
+          ]
+        });
+      }
 
       els.resStdHourly.textContent = `HK$${fmt(stdHourly)} / hr`;
       els.resDailyPay.textContent = `日薪約 HK$${fmt(dailyPay)}`;

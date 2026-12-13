@@ -281,6 +281,9 @@
             <div id="resMarginSub" class="hero-sub">淨利率 0%・廣告前毛利率 0%</div>
           </div>
 
+          <!-- Interactive Unit Price Breakdown Donut Chart -->
+          <div id="shopDonutHost"></div>
+
           <div class="mini-grid">
             <div class="mini-stat">
               <div class="mini-label">保本 ROAS（廣告回報底線）</div>
@@ -577,6 +580,23 @@
         .filter(s => s.val > 0)
         .map(s => `<div class="profit-seg" style="width:${(s.val / denom) * 100}%;background:${s.color};"></div>`)
         .join('');
+
+      if (window.renderDonutChart) {
+        window.renderDonutChart(document.getElementById('shopDonutHost'), {
+          title: '單件售價成本與利潤結構',
+          meta: `售價 HK$${fmt(price)}`,
+          centerLabel: unitNetProfit < 0 ? '每單虧損' : '每單淨利',
+          centerValue: `HK$${fmtDec(Math.abs(unitNetProfit))}`,
+          centerSub: `淨利率 ${netMarginPct.toFixed(1)}%`,
+          formatValue: (v) => `HK$${fmtDec(v)}`,
+          segments: [
+            { label: '實收淨利潤', value: Math.max(0, unitNetProfit), color: '#1d5b52' },
+            { label: '入貨及物流包裝', value: productLogistics, color: '#3d6b82' },
+            { label: '手續費及退換損耗', value: paymentFee + returnLoss, color: '#d48b29' },
+            { label: '廣告獲客 CPA', value: adCpa, color: '#9e2a22' }
+          ]
+        });
+      }
 
       els.monthlyRevBadge.textContent = `月營業額 HK$${fmt(monthlyRevenue)}`;
       els.resMonthlyNet.textContent = `${monthlyNetProfit < 0 ? '虧損 ' : ''}HK$${fmt(Math.abs(monthlyNetProfit))}`;
