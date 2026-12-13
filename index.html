@@ -1,279 +1,18 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-HK">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>今天存了沒｜無痛存錢 ＆ 目標倒數計算機</title>
-  <meta name="description" content="輸入你的存錢目標，一秒算出最快哪一天能達標！勾選無痛省錢小習慣，看看能提早幾個月存到第一桶金。支援 HK$ 港幣、NT$ 台幣、US$ 美金。" />
+  <title>今天存了沒｜無痛存錢 ＆ 目標倒數計算機（免費香港理財工具箱）</title>
+  <meta name="description" content="輸入你的存錢目標，一秒算出最快哪一天能達標！勾選無痛省錢小習慣，看看能提早幾個月存到買樓首期或第一桶金。支援 HK$ 港幣、NT$ 台幣、US$ 美金。" />
   <meta property="og:title" content="今天存了沒｜無痛存錢 ＆ 目標倒數計算機" />
   <meta property="og:description" content="不焦慮、不記死帳，一秒算出你最快哪一天能存到目標金額！" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0f766e" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23fbbf24'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-size='22' font-weight='800' fill='%230f766e' font-family='sans-serif'%3E%24%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/site.css" />
   <style>
-    :root {
-      --bg: #f8faf9;
-      --surface: #ffffff;
-      --surface-soft: #f1f5f3;
-      --border: #e2e8e4;
-      --text: #14221d;
-      --text-muted: #5c6e67;
-      --primary: #0f766e;
-      --primary-hover: #115e59;
-      --primary-soft: #e6f4f1;
-      --accent: #f59e0b;
-      --accent-soft: #fef3c7;
-      --success: #059669;
-      --radius: 16px;
-      --shadow: 0 4px 20px rgba(20, 34, 29, 0.05);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Helvetica Neue", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      padding: 20px 16px 48px;
-    }
-
-    .container {
-      max-width: 880px;
-      margin: 0 auto;
-    }
-
-    /* Header */
-    .header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
-    }
-
-    .brand-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .brand-sub {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .currency-bar {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .currency-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .currency-btn:hover {
-      color: var(--text);
-    }
-
-    .currency-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    /* Presets */
-    .presets-wrap {
-      margin-bottom: 20px;
-    }
-
-    .presets-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .preset-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .preset-btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    /* Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    @media (min-width: 768px) {
-      .grid {
-        grid-template-columns: 1fr 1fr;
-        align-items: start;
-      }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .section-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Inputs */
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-
-    label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      display: block;
-    }
-
-    .val-badge {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    input[type="text"],
-    input[type="number"] {
-      width: 100%;
-      padding: 10px 12px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      outline: none;
-      transition: border-color 0.15s, background 0.15s;
-      font-variant-numeric: tabular-nums;
-    }
-
-    input[type="text"]:focus,
-    input[type="number"]:focus {
-      border-color: var(--primary);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-
-    .range-ticks {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    /* Boosters */
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 18px 0;
-    }
-
+    /* Page-specific styles for Save Goal Calculator */
     .booster-list {
       display: flex;
       flex-direction: column;
@@ -286,14 +25,18 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       cursor: pointer;
       transition: all 0.15s ease;
-      font-size: 0.83rem;
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--text);
+    }
+
+    .booster-item:hover {
+      border-color: var(--primary);
     }
 
     .booster-item.checked {
@@ -304,28 +47,22 @@
     .booster-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .booster-left input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       accent-color: var(--primary);
       cursor: pointer;
     }
 
     .booster-amt {
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--primary);
-      font-variant-numeric: tabular-nums;
       white-space: nowrap;
-    }
-
-    /* Result Card */
-    .result-col {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      font-variant-numeric: tabular-nums;
     }
 
     .result-top {
@@ -337,61 +74,25 @@
     }
 
     .goal-eyebrow {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--text-muted);
-      font-weight: 600;
     }
 
     .goal-heading {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 800;
       margin-top: 2px;
-    }
-
-    .status-pill {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      white-space: nowrap;
-    }
-
-    .hero-box {
-      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 14px;
-    }
-
-    .hero-label {
-      font-size: 0.78rem;
-      opacity: 0.85;
-    }
-
-    .hero-date {
-      font-size: 1.9rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 4px 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hero-sub {
-      font-size: 0.86rem;
-      opacity: 0.92;
     }
 
     .speedup-box {
       display: none;
       background: var(--accent-soft);
       border: 1px solid #fcd34d;
-      color: #78350f;
+      color: #92400e;
       border-radius: 12px;
       padding: 12px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       font-size: 0.82rem;
     }
 
@@ -400,24 +101,26 @@
     }
 
     .speedup-title {
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 2px;
     }
 
-    /* Progress */
     .progress-wrap {
       margin-bottom: 16px;
     }
 
-    .progress-labels {
+    .progress-labels,
+    .progress-meta {
       display: flex;
       justify-content: space-between;
       font-size: 0.8rem;
+    }
+
+    .progress-labels {
       margin-bottom: 6px;
     }
 
     .progress-track {
-      width: 100%;
       height: 10px;
       background: var(--surface-soft);
       border-radius: 999px;
@@ -427,168 +130,77 @@
 
     .progress-fill {
       height: 100%;
-      background: var(--primary);
-      border-radius: 999px;
-      transition: width 0.3s ease;
       width: 0%;
+      background: linear-gradient(90deg, #0f766e, #10b981);
+      border-radius: 999px;
+      transition: width 0.28s ease;
     }
 
     .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      color: var(--text-muted);
       margin-top: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Mini stats */
-    .mini-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .mini-stat {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .mini-label {
-      font-size: 0.74rem;
       color: var(--text-muted);
-    }
-
-    .mini-val {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-top: 2px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Buttons */
-    .btn-primary {
-      width: 100%;
-      border: none;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 13px 16px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.08s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.99);
-    }
-
-    .feedback {
-      font-size: 0.78rem;
-      color: var(--success);
-      text-align: center;
-      margin-top: 8px;
-      min-height: 18px;
-      font-weight: 600;
-    }
-
-    /* CTA Card */
-    .cta-card {
+    .cross-card {
       background: var(--surface);
-      border: 1px dashed var(--primary);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .cta-top {
+    .cross-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .cta-title {
-      font-size: 0.9rem;
+    .cross-title {
+      font-size: 0.94rem;
       font-weight: 800;
-      color: var(--text);
     }
 
-    .cta-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: #92400e;
-    }
-
-    .cta-desc {
+    .cross-desc {
       font-size: 0.82rem;
       color: var(--text-muted);
       margin-bottom: 12px;
     }
-
-    .btn-secondary {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 10px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    /* Footer */
-    .footer {
-      text-align: center;
-      margin-top: 32px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "今天存了沒｜無痛存錢 ＆ 目標倒數計算機",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" },
+    "inLanguage": "zh-Hant-HK"
+  }
+  </script>
 </head>
-<body>
+<body data-tool-id="save-goal" data-root="./">
+  <div id="site-nav"></div>
+
   <div class="container">
-    <!-- Header -->
-    <header class="header">
-      <div class="brand">
-        <div class="logo" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="24" fill="#fbbf24" />
-            <text x="32" y="41" text-anchor="middle" font-size="28" font-weight="800" fill="#0f766e" font-family="sans-serif">$</text>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-title">
-            今天存了沒
-            <span class="brand-badge">免費小工具</span>
-          </div>
-          <div class="brand-sub">無痛存錢 ＆ 目標倒數計算機｜不焦慮、看清你的達標日</div>
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="page-title-wrap">
+        <h1>🎯 無痛存錢 ＆ 目標倒數計算機</h1>
+        <p class="page-sub">不焦慮、不記死帳，一秒算出你最快哪一天能存到目標金額</p>
+        <div class="meta-pill-row">
+          <span class="meta-pill">🔒 100% 瀏覽器本地計算</span>
+          <span class="meta-pill">⚡ 支援複息與無痛省錢加速</span>
         </div>
       </div>
 
-      <div class="currency-bar" role="group" aria-label="切換幣別">
-        <button type="button" data-currency="HKD" class="currency-btn">HK$ 港幣</button>
-        <button type="button" data-currency="TWD" class="currency-btn">NT$ 台幣</button>
-        <button type="button" data-currency="USD" class="currency-btn">US$ 美金</button>
+      <div class="seg-bar" role="group" aria-label="切換幣別">
+        <button type="button" data-currency="HKD" class="seg-btn currency-btn">HK$ 港幣</button>
+        <button type="button" data-currency="TWD" class="seg-btn currency-btn">NT$ 台幣</button>
+        <button type="button" data-currency="USD" class="seg-btn currency-btn">US$ 美金</button>
       </div>
     </header>
 
@@ -671,7 +283,7 @@
 
           <div class="hero-box">
             <div class="hero-label">預計達成日期</div>
-            <div id="resDate" class="hero-date">--</div>
+            <div id="resDate" class="hero-big">--</div>
             <div id="resDuration" class="hero-sub">還需要 --</div>
           </div>
 
@@ -706,34 +318,61 @@
           </div>
 
           <button type="button" id="copyShareBtn" class="btn-primary">
-            📋 複製我的存錢倒數（貼 Threads / IG 限動）
+            📋 複製我的存錢倒數（貼 Threads / WhatsApp）
           </button>
           <div id="copyFeedback" class="feedback"></div>
         </div>
 
-        <!-- Product CTA -->
-        <div class="cta-card">
-          <div class="cta-top">
-            <span class="cta-title">📒 懶人全自動記帳 ＆ 365 天存錢系統</span>
-            <span class="cta-tag">即將上架</span>
+        <!-- Cross-Tool Highlight -->
+        <div class="cross-card">
+          <div class="cross-top">
+            <span class="cross-title">🏠 目標係香港買樓上車？</span>
+            <span class="tool-badge hot">新工具</span>
           </div>
-          <p class="cta-desc">
-            算完目標，總是撐不到第 2 個月就破功？追蹤「今天存了沒」IG / Threads，搶先領取專為懶人設計的自動記帳存錢表！
+          <p class="cross-desc">
+            用「香港買樓全成本計算器」一次計清首期、2026最新印花稅、按揭保費、律師費同月供，計完仲可以一鍵帶返嚟呢度倒數儲首期！
           </p>
-          <button type="button" id="ctaBtn" class="btn-secondary">
-            🔔 提醒我上線（即將開放免費試用版）
-          </button>
+          <a href="hk-buy-home/" class="btn-secondary">
+            前往香港買樓全成本計算器 →
+          </a>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      © 2026 今天存了沒 · 免費繁體中文理財小工具（本工具僅供存錢目標試算，不構成任何投資建議）
-    </footer>
+    <!-- Shared Tool Hub Directory -->
+    <div id="site-tool-hub"></div>
+
+    <!-- SEO FAQ Section -->
+    <section class="seo-section" aria-label="常見問題">
+      <h2>❓ 存錢目標試算常見問題</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>預計達標日期點樣計出嚟？有冇計複息？</summary>
+          <div class="faq-body">
+            本工具以「按月複息」計算：每個月先將現有存款乘以（年化回報率 ÷ 12），再加上你該月固定存下及無痛省錢加速的總金額，直到累積金額達到你的目標金額為止。如果純粹擺銀行活期，將年化回報率設為 0% 即可。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>香港買樓首期應該設幾多做目標金額？</summary>
+          <div class="faq-body">
+            除了樓價 10% 至 30% 首期，香港買樓仲需要預留從價印花稅（400萬或以下為 $100）、地產代理佣金（一般 1%）、律師費及基本裝修雜費。建議先使用本站的「香港買樓全成本計算器」計出準確入場現金，再一鍵匯入本工具倒數儲錢進度。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>輸入嘅金額會唔會上傳或者被記錄？</summary>
+          <div class="faq-body">
+            完全不會。本工具 100% 在你的瀏覽器本地運算，沒有後端資料庫，也不需要登入或註冊，你可以安心試算任何財務目標。
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <div id="site-footer"></div>
   </div>
 
+  <script src="assets/tools-registry.js"></script>
+  <script src="assets/site-shell.js"></script>
   <script>
-    const SITE_URL = window.location.href;
     const CURRENCIES = {
       HKD: {
         sym: 'HK$',
@@ -744,7 +383,7 @@
           { name: '日本旅行基金', target: 15000, current: 2000, monthly: 2000 },
           { name: '3個月緊急預備金', target: 50000, current: 8000, monthly: 3500 },
           { name: '人生第一桶金', target: 100000, current: 15000, monthly: 4500 },
-          { name: '自由離職緩衝金', target: 300000, current: 30000, monthly: 7000 }
+          { name: '香港買樓首期基金', target: 600000, current: 100000, monthly: 12000 }
         ],
         boosters: [
           { id: 'coffee', label: '每週少買 2 杯手搖／咖啡', monthly: 320 },
@@ -820,8 +459,7 @@
       resMonthlyTotal: document.getElementById('resMonthlyTotal'),
       resDaily: document.getElementById('resDaily'),
       copyShareBtn: document.getElementById('copyShareBtn'),
-      copyFeedback: document.getElementById('copyFeedback'),
-      ctaBtn: document.getElementById('ctaBtn')
+      copyFeedback: document.getElementById('copyFeedback')
     };
 
     function fmt(n) {
@@ -971,7 +609,8 @@
           els.speedupBox.classList.remove('show');
         }
 
-        latestShareText = `🎯 今天存了沒？我的目標：【${name}】(${cfg.sym}${fmt(target)})\n目前進度 ${pct}%，每天無痛存下 ${cfg.sym}${fmt(totalMonthly / 30)}，預計 ${targetDateStr} 達標！\n來測測你的目標倒數 👉 ${SITE_URL}`;
+        const shareUrl = window.location.origin + window.location.pathname;
+        latestShareText = `🎯 今天存了沒？我的目標：【${name}】(${cfg.sym}${fmt(target)})\n目前進度 ${pct}%，每天無痛存下 ${cfg.sym}${fmt(totalMonthly / 30)}，預計 ${targetDateStr} 達標！\n來測測你的目標倒數 👉 ${shareUrl}`;
       }
     }
 
@@ -1000,7 +639,7 @@
       if (!latestShareText) return;
       try {
         await navigator.clipboard.writeText(latestShareText);
-        els.copyFeedback.textContent = '✅ 已複製！直接貼上 Threads 或 IG 限動即可分享';
+        els.copyFeedback.textContent = '✅ 已複製！直接貼上 Threads / WhatsApp 即可分享';
       } catch {
         const ta = document.createElement('textarea');
         ta.value = latestShareText;
@@ -1008,17 +647,25 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        els.copyFeedback.textContent = '✅ 已複製！直接貼上 Threads 或 IG 限動即可分享';
+        els.copyFeedback.textContent = '✅ 已複製！直接貼上 Threads / WhatsApp 即可分享';
       }
       setTimeout(() => { els.copyFeedback.textContent = ''; }, 4000);
     };
 
-    els.ctaBtn.onclick = () => {
-      els.copyFeedback.textContent = '✨ 感謝期待！正式版即將在「今天存了沒」IG / Threads 公布';
-      setTimeout(() => { els.copyFeedback.textContent = ''; }, 4000);
-    };
+    // Init & support URL query params from other tools (e.g. hk-buy-home)
+    const params = new URLSearchParams(window.location.search);
+    const paramCurrency = params.get('currency');
+    switchCurrency(CURRENCIES[paramCurrency] ? paramCurrency : 'HKD');
 
-    switchCurrency('HKD');
+    if (params.get('goal')) {
+      els.goalName.value = params.get('goal').slice(0, 24);
+    }
+    if (params.get('target') && Number(params.get('target')) > 0) {
+      els.targetAmount.value = Math.round(Number(params.get('target')));
+      els.currentSavings.value = Math.round(Number(params.get('current')) || 0);
+      els.monthlySave.value = Math.round(Number(params.get('monthly')) || 12000);
+    }
+    recalculate();
   </script>
 </body>
 </html>
