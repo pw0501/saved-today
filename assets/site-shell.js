@@ -235,4 +235,165 @@
       updateWords();
     }
   }
+
+  // 6. Inject Left & Right Decorative Hong Kong Begonia Lattice Side Patterns
+  if (!document.querySelector('.page-side-pattern')) {
+    const leftPat = document.createElement('div');
+    leftPat.className = 'page-side-pattern left';
+    leftPat.setAttribute('aria-hidden', 'true');
+    const rightPat = document.createElement('div');
+    rightPat.className = 'page-side-pattern right';
+    rightPat.setAttribute('aria-hidden', 'true');
+    body.appendChild(leftPat);
+    body.appendChild(rightPat);
+  }
+
+  // 7. Shared Interactive SVG Donut Chart Renderer
+  window.renderDonutChart = function (host, opts) {
+    if (!host || !opts) return;
+    const fmtVal = opts.formatValue || function (v) {
+      return 'HK$' + Math.round(v).toLocaleString('en-US');
+    };
+    const rawSegs = (opts.segments || []).filter(s => Number(s.value) > 0);
+    const total = rawSegs.reduce((sum, s) => sum + Number(s.value), 0);
+    const r = 74;
+    const C = 2 * Math.PI * r;
+
+    if (total <= 0 || rawSegs.length === 0) {
+      host.innerHTML = `
+        <div class="donut-panel">
+          <div class="donut-panel-head">
+            <span class="donut-panel-title">${opts.title || '比例圖表'}</span>
+            <span class="donut-panel-meta">${opts.meta || ''}</span>
+          </div>
+          <div class="donut-layout">
+            <div class="donut-stage">
+              <svg class="donut-svg" viewBox="0 0 184 184" aria-hidden="true">
+                <circle class="donut-track" cx="92" cy="92" r="${r}" />
+              </svg>
+              <div class="donut-center">
+                <span class="donut-center-label">${opts.centerLabel || '待輸入'}</span>
+                <span class="donut-center-val">${opts.centerValue || '0'}</span>
+              </div>
+            </div>
+            <div class="donut-legend">
+              <div class="donut-legend-row">
+                <span class="donut-legend-name">輸入數值後自動繪製圖表</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    let offset = 0;
+    const gap = rawSegs.length > 1 ? 2.4 : 0;
+    const computed = rawSegs.map((seg, idx) => {
+      const val = Number(seg.value);
+      const frac = val / total;
+      const pct = (frac * 100).toFixed(1) + '%';
+      const arcLen = Math.max(1.2, frac * C - gap);
+      const dashOffset = -offset;
+      offset += frac * C;
+      return {
+        idx,
+        label: seg.label,
+        val,
+        displayVal: seg.displayValue || fmtVal(val),
+        color: seg.color || '#1d5b52',
+        pct,
+        arcLen,
+        dashOffset
+      };
+    });
+
+    const arcsHtml = computed.map(c => `
+      <circle
+        class="donut-arc"
+        data-idx="${c.idx}"
+        cx="92"
+        cy="92"
+        r="${r}"
+        stroke="${c.color}"
+        stroke-dasharray="${c.arcLen.toFixed(2)} ${C.toFixed(2)}"
+        stroke-dashoffset="${c.dashOffset.toFixed(2)}"
+      />
+    `).join('');
+
+    const legendHtml = computed.map(c => `
+      <div class="donut-legend-row" data-idx="${c.idx}">
+        <span class="donut-legend-left">
+          <span class="donut-swatch" style="background:${c.color};"></span>
+          <span class="donut-legend-name">${c.label}</span>
+          <span class="donut-legend-pct">${c.pct}</span>
+        </span>
+        <span class="donut-legend-val">${c.displayVal}</span>
+      </div>
+    `).join('');
+
+    host.innerHTML = `
+      <div class="donut-panel">
+        <div class="donut-panel-head">
+          <span class="donut-panel-title">${opts.title || '比例分析圖'}</span>
+          <span class="donut-panel-meta">${opts.meta || ''}</span>
+        </div>
+        <div class="donut-layout">
+          <div class="donut-stage">
+            <svg class="donut-svg" viewBox="0 0 184 184" role="img" aria-label="${opts.title || '圓環比例圖'}">
+              <circle class="donut-track" cx="92" cy="92" r="${r}" />
+              ${arcsHtml}
+            </svg>
+            <div class="donut-center">
+              <span class="donut-center-label" data-role="c-label">${opts.centerLabel || ''}</span>
+              <span class="donut-center-val" data-role="c-val">${opts.centerValue || ''}</span>
+              <span class="donut-center-sub" data-role="c-sub">${opts.centerSub || ''}</span>
+            </div>
+          </div>
+          <div class="donut-legend">
+            ${legendHtml}
+          </div>
+        </div>
+      </div>
+    `;
+
+    const cLabel = host.querySelector('[data-role="c-label"]');
+    const cVal = host.querySelector('[data-role="c-val"]');
+    const cSub = host.querySelector('[data-role="c-sub"]');
+    const arcs = host.querySelectorAll('.donut-arc');
+    const rows = host.querySelectorAll('.donut-legend-row');
+
+    function highlight(activeIdx) {
+      if (activeIdx === null) {
+        arcs.forEach(a => { a.classList.remove('is-active', 'is-dimmed'); });
+        rows.forEach(row => row.classList.remove('is-active'));
+        cLabel.textContent = opts.centerLabel || '';
+        cVal.textContent = opts.centerValue || '';
+        cSub.textContent = opts.centerSub || '';
+        return;
+      }
+      const item = computed[activeIdx];
+      if (!item) return;
+      arcs.forEach(a => {
+        const match = Number(a.dataset.idx) === activeIdx;
+        a.classList.toggle('is-active', match);
+        a.classList.toggle('is-dimmed', !match);
+      });
+      rows.forEach(row => {
+        row.classList.toggle('is-active', Number(row.dataset.idx) === activeIdx);
+      });
+      cLabel.textContent = item.label;
+      cVal.textContent = item.displayVal;
+      cSub.textContent = '佔比 ' + item.pct;
+    }
+
+    arcs.forEach(a => {
+      a.addEventListener('mouseenter', () => highlight(Number(a.dataset.idx)));
+      a.addEventListener('mouseleave', () => highlight(null));
+    });
+    rows.forEach(row => {
+      row.addEventListener('mouseenter', () => highlight(Number(row.dataset.idx)));
+      row.addEventListener('mouseleave', () => highlight(null));
+    });
+  };
 })();
