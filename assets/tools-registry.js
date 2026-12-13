@@ -3,8 +3,8 @@
  * 新增工具時，只需在 TOOLS 陣列加入一筆資料，全站頂部導航列與底部「更多免費工具」會自動同步更新。
  */
 window.SITE_CONFIG = {
-  brandName: '今天存了沒',
-  brandTag: '香港免費工具箱',
+  brandName: '數簿仔 HKBookJai',
+  brandTag: '香港免費理財 ＆ 生活工具箱',
   year: 2026
 };
 
