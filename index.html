@@ -3,40 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>數簿仔 HKBookJai｜無痛存錢 ＆ 目標倒數計算機（免費香港理財工具箱）</title>
-  <meta name="description" content="輸入你的存錢目標，一秒算出最快哪一天能達標！勾選無痛省錢小習慣，看看能提早幾個月存到買樓首期或第一桶金。支援 HK$ 港幣、NT$ 台幣、US$ 美金。" />
-  <meta property="og:title" content="數簿仔 HKBookJai｜無痛存錢 ＆ 目標倒數計算機" />
-  <meta property="og:description" content="不焦慮、不記死帳，一秒算出你最快哪一天能存到目標金額！" />
+  <title>數簿仔 HKBookJai｜無痛存錢及目標倒數計算機（香港免費理財工具箱）</title>
+  <meta name="description" content="輸入你的存錢目標，一秒算出最快哪個月能達標。勾選日常無痛省錢習慣，看看能提早幾個月儲夠買樓首期或第一桶金。支援港幣、台幣、美金，100% 瀏覽器本地計算。" />
+  <meta property="og:title" content="數簿仔 HKBookJai｜無痛存錢及目標倒數計算機" />
+  <meta property="og:description" content="看清達標日期，儲錢唔使靠估。輸入目標金額與每月儲蓄，即時算出最快達標月份。" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0f766e" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23fbbf24'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-size='22' font-weight='800' fill='%230f766e' font-family='sans-serif'%3E%24%3C/text%3E%3C/svg%3E" />
+  <meta property="og:image" content="https://pw0501.github.io/saved-today/assets/images/save-goal.jpg" />
+  <meta name="theme-color" content="#f5f3ee" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23181818'/%3E%3Crect x='16' y='14' width='32' height='36' rx='6' stroke='%23faf9f6' stroke-width='4' fill='none'/%3E%3Cline x1='26' y1='14' x2='26' y2='50' stroke='%231d5b52' stroke-width='4'/%3E%3Cline x1='33' y1='26' x2='42' y2='26' stroke='%23faf9f6' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='33' y1='36' x2='42' y2='36' stroke='%23faf9f6' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/site.css" />
   <style>
-    /* Page-specific styles for Save Goal Calculator */
     .booster-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--sp-75);
     }
 
     .booster-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 11px;
+      gap: var(--sp-100);
+      padding: var(--sp-100) var(--sp-200);
+      border-radius: var(--rad-8);
       border: 1px solid var(--border);
-      background: var(--surface-soft);
+      background: var(--bg);
       cursor: pointer;
-      transition: all 0.15s ease;
-      font-size: 0.85rem;
+      transition: border-color 300ms var(--ease-weighted), background-color 300ms var(--ease-weighted);
+      font-size: 14px;
+      line-height: 20px;
       font-weight: 500;
       color: var(--text);
     }
 
     .booster-item:hover {
-      border-color: var(--primary);
+      border-color: var(--border-strong);
     }
 
     .booster-item.checked {
@@ -47,19 +48,21 @@
     .booster-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--sp-100);
     }
 
     .booster-left input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       accent-color: var(--primary);
       cursor: pointer;
     }
 
     .booster-amt {
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-family: var(--font-num);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
       color: var(--primary);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
@@ -69,31 +72,34 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: var(--sp-100);
+      margin-bottom: var(--sp-200);
     }
 
     .goal-eyebrow {
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
       color: var(--text-muted);
     }
 
     .goal-heading {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-top: 2px;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 600;
+      margin-top: var(--sp-25);
     }
 
     .speedup-box {
       display: none;
       background: var(--accent-soft);
-      border: 1px solid #fcd34d;
-      color: #92400e;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      font-size: 0.82rem;
+      border: 1px solid #dec9a0;
+      color: var(--accent);
+      border-radius: var(--rad-12);
+      padding: var(--sp-100) var(--sp-200);
+      margin-bottom: var(--sp-200);
+      font-size: 14px;
+      line-height: 20px;
     }
 
     .speedup-box.show {
@@ -101,80 +107,83 @@
     }
 
     .speedup-title {
-      font-weight: 800;
-      margin-bottom: 2px;
+      font-weight: 600;
+      margin-bottom: var(--sp-25);
     }
 
     .progress-wrap {
-      margin-bottom: 16px;
+      margin-bottom: var(--sp-200);
     }
 
     .progress-labels,
     .progress-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 14px;
+      line-height: 20px;
     }
 
     .progress-labels {
-      margin-bottom: 6px;
+      margin-bottom: var(--sp-75);
     }
 
     .progress-track {
-      height: 10px;
-      background: var(--surface-soft);
-      border-radius: 999px;
+      height: 8px;
+      background: var(--bg);
+      border-radius: var(--rad-full);
       overflow: hidden;
-      border: 1px solid var(--border);
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #0f766e, #10b981);
-      border-radius: 999px;
-      transition: width 0.28s ease;
+      background: var(--primary);
+      border-radius: var(--rad-full);
+      transition: width 500ms var(--ease-weighted);
     }
 
     .progress-meta {
-      margin-top: 6px;
+      margin-top: var(--sp-75);
       color: var(--text-muted);
-      font-weight: 600;
+      font-family: var(--font-num);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
     }
 
     .cross-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
+      background: var(--surface-soft);
+      border-radius: var(--rad-24);
+      padding: var(--sp-300);
     }
 
     .cross-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: var(--sp-75);
+      margin-bottom: var(--sp-75);
     }
 
     .cross-title {
-      font-size: 0.94rem;
-      font-weight: 800;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
     }
 
     .cross-desc {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-sec);
+      margin-bottom: var(--sp-200);
     }
   </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "數簿仔 HKBookJai｜無痛存錢 ＆ 目標倒數計算機",
+    "name": "數簿仔 HKBookJai｜無痛存錢及目標倒數計算機",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" },
@@ -186,15 +195,46 @@
   <div id="site-nav"></div>
 
   <div class="container">
-    <!-- Page Header -->
-    <header class="page-header">
-      <div class="page-title-wrap">
-        <h1>🎯 無痛存錢 ＆ 目標倒數計算機</h1>
-        <p class="page-sub">不焦慮、不記死帳，一秒算出你最快哪一天能存到目標金額</p>
-        <div class="meta-pill-row">
-          <span class="meta-pill">🔒 100% 瀏覽器本地計算</span>
-          <span class="meta-pill">⚡ 支援複息與無痛省錢加速</span>
+    <!-- Editorial Photo Hero -->
+    <header class="editorial-hero">
+      <div class="hero-copy">
+        <h1>看清達標日期<br>儲錢唔使靠估</h1>
+        <p class="hero-lead">
+          輸入目標金額與每月儲蓄進度，即時算出最快哪個月儲夠買樓首期、旅行基金或第一桶金，並測試日常微細省錢習慣能幫你提早幾多個月達標。
+        </p>
+        <div class="hero-actions">
+          <a href="#calculator-workspace" class="btn-hero">
+            <span>開始計算儲蓄目標</span>
+            <svg class="icon-svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="128" y1="40" x2="128" y2="216"/><polyline points="56 144 128 216 200 144"/></svg>
+          </a>
+          <span class="hero-proof">瀏覽器本地即時運算 · 免註冊免登入</span>
         </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-photo-frame">
+          <div class="hero-photo-inner">
+            <img src="assets/images/save-goal.jpg" alt="上環海景咖啡店木枱上的筆記簿與咖啡杯，象徵清晰規劃個人儲蓄目標" width="1280" height="720" />
+          </div>
+        </div>
+        <div class="hero-caption-card">
+          <div>
+            <div class="hero-metric-label">目前預計達標月份</div>
+            <div id="heroLiveDate" class="hero-metric-val">計算中</div>
+          </div>
+          <div>
+            <div class="hero-metric-label">全站免費工具</div>
+            <div class="hero-metric-val">6 款香港實用計算器</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Workspace Toolbar -->
+    <div id="calculator-workspace" class="workspace-bar">
+      <div class="presets-wrap" style="margin-bottom: 0;">
+        <div class="presets-label">一鍵套用常見儲蓄目標</div>
+        <div id="presets" class="presets"></div>
       </div>
 
       <div class="seg-bar" role="group" aria-label="切換幣別">
@@ -202,20 +242,14 @@
         <button type="button" data-currency="TWD" class="seg-btn currency-btn">NT$ 台幣</button>
         <button type="button" data-currency="USD" class="seg-btn currency-btn">US$ 美金</button>
       </div>
-    </header>
-
-    <!-- Presets -->
-    <div class="presets-wrap">
-      <div class="presets-label">✨ 一鍵套用常見目標：</div>
-      <div id="presets" class="presets"></div>
     </div>
 
-    <!-- Main Content -->
+    <!-- Main Calculator Content -->
     <main class="grid">
       <!-- Left: Inputs -->
       <section class="card">
         <div class="section-title">
-          <span>1. 設定你的存錢目標</span>
+          <span>1. 設定你的儲蓄目標</span>
         </div>
 
         <div class="field">
@@ -228,13 +262,13 @@
         <div class="field-row">
           <div class="field">
             <div class="label-row">
-              <label for="targetAmount">目標金額 (<span class="curr-sym">HK$</span>)</label>
+              <label for="targetAmount">目標金額（<span class="curr-sym">HK$</span>）</label>
             </div>
             <input id="targetAmount" type="number" min="0" step="1000" />
           </div>
           <div class="field">
             <div class="label-row">
-              <label for="currentSavings">目前已有 (<span class="curr-sym">HK$</span>)</label>
+              <label for="currentSavings">目前已有（<span class="curr-sym">HK$</span>）</label>
             </div>
             <input id="currentSavings" type="number" min="0" step="1000" />
           </div>
@@ -242,7 +276,7 @@
 
         <div class="field">
           <div class="label-row">
-            <label for="monthlySave">每月固定存下 (<span class="curr-sym">HK$</span>)</label>
+            <label for="monthlySave">每月固定儲起（<span class="curr-sym">HK$</span>）</label>
             <span id="monthlySaveBadge" class="val-badge"></span>
           </div>
           <input id="monthlySave" type="number" min="0" step="500" />
@@ -250,21 +284,21 @@
 
         <div class="field">
           <div class="label-row">
-            <label for="annualRate">預計年化回報率（純存錢設 0%）</label>
+            <label for="annualRate">預計年化回報率（純活期設 0%）</label>
             <span id="rateLabel" class="val-badge">0%</span>
           </div>
           <input id="annualRate" type="range" min="0" max="10" step="0.5" value="0" />
           <div class="range-ticks">
-            <span>0% 純存錢</span>
-            <span>3.5% 定存</span>
-            <span>7% 指數投資</span>
+            <span>0% 純活期</span>
+            <span>3.5% 定期存款</span>
+            <span>7% 指數滾存</span>
           </div>
         </div>
 
         <div class="divider"></div>
 
-        <div class="section-title" style="margin-bottom: 10px;">
-          <span>2. 勾選「無痛省錢加速」</span>
+        <div class="section-title">
+          <span>2. 勾選日常省錢加速習慣</span>
           <span id="boosterTotal" class="val-badge">+0 / 月</span>
         </div>
         <div id="boosters" class="booster-list"></div>
@@ -275,16 +309,16 @@
         <div class="card">
           <div class="result-top">
             <div>
-              <div class="goal-eyebrow">數簿仔 HKBookJai · 目標倒數卡</div>
+              <div class="goal-eyebrow">數簿仔 HKBookJai · 目標進度摘要</div>
               <div id="resGoalTitle" class="goal-heading">人生第一桶金</div>
             </div>
             <span id="resStatusTag" class="status-pill">計算中</span>
           </div>
 
           <div class="hero-box">
-            <div class="hero-label">預計達成日期</div>
-            <div id="resDate" class="hero-big">--</div>
-            <div id="resDuration" class="hero-sub">還需要 --</div>
+            <div class="hero-label">預計達成月份</div>
+            <div id="resDate" class="hero-big">計算中</div>
+            <div id="resDuration" class="hero-sub">距離達標時間計算中</div>
           </div>
 
           <div id="speedupBox" class="speedup-box">
@@ -294,31 +328,32 @@
 
           <div class="progress-wrap">
             <div class="progress-labels">
-              <span style="color: var(--text-muted); font-weight: 600;">目前完成進度</span>
-              <span id="resPct" style="font-weight: 800; color: var(--primary);">0%</span>
+              <span style="color: var(--text-sec); font-weight: 500;">目前完成進度</span>
+              <span id="resPct" style="font-family: var(--font-num); font-weight: 600; color: var(--primary);">0%</span>
             </div>
             <div class="progress-track">
               <div id="resBar" class="progress-fill"></div>
             </div>
             <div class="progress-meta">
               <span id="resCurrent">已存 0</span>
-              <span id="resRemain">還差 0</span>
+              <span id="resRemain">尚差 0</span>
             </div>
           </div>
 
           <div class="mini-grid">
             <div class="mini-stat">
               <div class="mini-label">每月實際投入</div>
-              <div id="resMonthlyTotal" class="mini-val">--</div>
+              <div id="resMonthlyTotal" class="mini-val">0</div>
             </div>
             <div class="mini-stat">
-              <div class="mini-label">相當於每天存</div>
-              <div id="resDaily" class="mini-val">--</div>
+              <div class="mini-label">相當於每日儲起</div>
+              <div id="resDaily" class="mini-val">0</div>
             </div>
           </div>
 
           <button type="button" id="copyShareBtn" class="btn-primary">
-            📋 複製我的存錢倒數（貼 Threads / WhatsApp）
+            <svg class="icon-svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="88" y="88" width="128" height="128" rx="12"/><path d="M168,88V52a12,12,0,0,0-12-12H52A12,12,0,0,0,40,52V156a12,12,0,0,0,12,12H88"/></svg>
+            <span>複製我的儲蓄倒數摘要</span>
           </button>
           <div id="copyFeedback" class="feedback"></div>
         </div>
@@ -326,44 +361,70 @@
         <!-- Cross-Tool Highlight -->
         <div class="cross-card">
           <div class="cross-top">
-            <span class="cross-title">🏠 目標係香港買樓上車？</span>
-            <span class="tool-badge hot">新工具</span>
+            <span class="cross-title">正在儲香港買樓首期？</span>
+            <span class="tool-badge">置業預算</span>
           </div>
           <p class="cross-desc">
-            用「香港買樓全成本計算器」一次計清首期、2026最新印花稅、按揭保費、律師費同月供，計完仲可以一鍵帶返嚟呢度倒數儲首期！
+            先用「香港買樓全成本計算器」一次計清首期、2026最新住宅印花稅、按揭保費與律師費，再一鍵將總入場現金帶回此處倒數達標月份。
           </p>
           <a href="hk-buy-home/" class="btn-secondary">
-            前往香港買樓全成本計算器 →
+            <span>前往香港買樓全成本計算器</span>
+            <svg class="icon-svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="64" y1="192" x2="192" y2="64"/><polyline points="88 64 192 64 192 168"/></svg>
           </a>
         </div>
       </section>
     </main>
 
-    <!-- Shared Tool Hub Directory -->
+    <!-- Mandatory Tagline Word-by-Word Scroll Reveal Section (B11) -->
+    <section class="tagline-reveal-section" aria-label="數簿仔設計理念">
+      <div class="tagline-reveal-inner">
+        <div class="tagline-kicker">HKBOOKJAI · 為香港日常計數而設</div>
+        <p class="tagline-reveal-text" data-tagline-reveal>
+          <span class="reveal-word">由儲起第一筆置業首期、</span>
+          <span class="reveal-word">計準強積金扣稅額，</span>
+          <span class="reveal-word">到旅途外幣分帳與小店定價，</span>
+          <span class="reveal-word">每一條香港人日常要計嘅數，</span>
+          <span class="reveal-word">都應該清晰透明，</span>
+          <span class="reveal-word">唔使登入，亦唔使交出個人私隱。</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Shared Photographic Tool Bento Showcase -->
     <div id="site-tool-hub"></div>
 
-    <!-- SEO FAQ Section -->
-    <section class="seo-section" aria-label="常見問題">
-      <h2>❓ 存錢目標試算常見問題</h2>
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>預計達標日期點樣計出嚟？有冇計複息？</summary>
-          <div class="faq-body">
-            本工具以「按月複息」計算：每個月先將現有存款乘以（年化回報率 ÷ 12），再加上你該月固定存下及無痛省錢加速的總金額，直到累積金額達到你的目標金額為止。如果純粹擺銀行活期，將年化回報率設為 0% 即可。
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>香港買樓首期應該設幾多做目標金額？</summary>
-          <div class="faq-body">
-            除了樓價 10% 至 30% 首期，香港買樓仲需要預留從價印花稅（400萬或以下為 $100）、地產代理佣金（一般 1%）、律師費及基本裝修雜費。建議先使用本站的「香港買樓全成本計算器」計出準確入場現金，再一鍵匯入本工具倒數儲錢進度。
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>輸入嘅金額會唔會上傳或者被記錄？</summary>
-          <div class="faq-body">
-            完全不會。本工具 100% 在你的瀏覽器本地運算，沒有後端資料庫，也不需要登入或註冊，你可以安心試算任何財務目標。
-          </div>
-        </details>
+    <!-- Side-by-Side Editorial FAQ Section -->
+    <section class="seo-section reveal-on-scroll" aria-label="常見問題">
+      <div class="seo-intro">
+        <h2>儲蓄試算與工具箱常見問題</h2>
+        <p>關於按月複息計算邏輯、買樓首期預算連動，以及本地資料私隱保障的詳細說明。</p>
+      </div>
+
+      <div class="faq-editorial-list">
+        <div class="faq-entry">
+          <h3 class="faq-q">預計達標月份是如何計算出來的？有沒有包含複息效應？</h3>
+          <p class="faq-a">系統採用按月複息遞推：每個月先將現有存款乘以（年化回報率除以 12），再加上你該月固定儲蓄與省錢習慣省下的總額，逐月累加直至達到目標金額。若資金放在一般銀行活期戶口，將回報率設為 0% 即可反映純儲蓄進度。</p>
+        </div>
+        <div class="faq-entry">
+          <h3 class="faq-q">準備香港買樓上車，目標金額應該只計首期還是連同雜費？</h3>
+          <p class="faq-a">除了樓價一成至三成首期外，買家還需準備從價印花稅（400 萬港元或以下住宅為 100 元）、二手代理佣金（一般為樓價 1%）、律師樓費用及基本裝修傢俬開支。建議先用本站的買樓全成本計算器算出完整入場現金，再匯入此頁追蹤進度。</p>
+        </div>
+        <div class="faq-entry">
+          <h3 class="faq-q">為何勾選幾個小習慣就能明顯縮短達標時間？</h3>
+          <p class="faq-a">以每月固定儲 HK$4,500 為例，若同時減少每週兩次外賣咖啡、退訂一個閒置月費服務及每週兩天自備午餐，每月可額外多儲約 HK$1,040，相等於儲蓄速度即時提升超過兩成，十萬元目標可提早數個月完成。</p>
+        </div>
+        <div class="faq-entry">
+          <h3 class="faq-q">我輸入的存款與收入數字會被上傳或儲存到伺服器嗎？</h3>
+          <p class="faq-a">不會。數簿仔 HKBookJai 全站所有工具均在你的手機或電腦瀏覽器內直接運算，不設後端資料庫，無須註冊帳號，關閉分頁後不會向任何伺服器傳送財務數字。</p>
+        </div>
+        <div class="faq-entry">
+          <h3 class="faq-q">如何把其他計算器的結果帶過來倒數儲錢進度？</h3>
+          <p class="faq-a">在買樓全成本、強積金 TVC 扣稅、人工薪俸稅及網店利潤計算器頁面底部，點擊帶入儲蓄倒數按鈕，系統便會透過網址參數自動填好目標名稱與金額。</p>
+        </div>
+        <div class="faq-entry">
+          <h3 class="faq-q">這些工具需要收費或訂閱才可使用完整功能嗎？</h3>
+          <p class="faq-a">全站六款工具均免費開放完整試算與一鍵複製摘要功能，不設付費牆，亦不會強制彈出訂閱視窗阻礙操作。</p>
+        </div>
       </div>
     </section>
 
@@ -380,34 +441,34 @@
         defaultCurrent: 15000,
         defaultMonthly: 4500,
         presets: [
-          { name: '日本旅行基金', target: 15000, current: 2000, monthly: 2000 },
-          { name: '3個月緊急預備金', target: 50000, current: 8000, monthly: 3500 },
+          { name: '日本旅行基金', target: 16500, current: 2500, monthly: 2000 },
+          { name: '三個月緊急預備金', target: 54000, current: 8500, monthly: 3500 },
           { name: '人生第一桶金', target: 100000, current: 15000, monthly: 4500 },
-          { name: '香港買樓首期基金', target: 600000, current: 100000, monthly: 12000 }
+          { name: '香港買樓首期基金', target: 602100, current: 120000, monthly: 12500 }
         ],
         boosters: [
-          { id: 'coffee', label: '每週少買 2 杯手搖／咖啡', monthly: 320 },
-          { id: 'sub', label: '取消 1 個很少用的月費訂閱', monthly: 120 },
-          { id: 'lunch', label: '每週自己帶飯／煮食 2 次', monthly: 600 },
-          { id: 'impulse', label: '網購前冷靜 24 小時（月省）', monthly: 500 }
+          { id: 'coffee', label: '每週少買 2 杯手搖飲品或咖啡', monthly: 320 },
+          { id: 'sub', label: '取消 1 個很少使用的月費訂閱', monthly: 120 },
+          { id: 'lunch', label: '每週自己帶飯或在家煮食 2 次', monthly: 600 },
+          { id: 'impulse', label: '網購前冷靜 24 小時（每月平均省下）', monthly: 500 }
         ]
       },
       TWD: {
         sym: 'NT$',
         defaultTarget: 300000,
-        defaultCurrent: 30000,
+        defaultCurrent: 35000,
         defaultMonthly: 10000,
         presets: [
-          { name: '日本旅行基金', target: 50000, current: 5000, monthly: 5000 },
+          { name: '日本旅行基金', target: 52000, current: 6000, monthly: 5000 },
           { name: '緊急預備金', target: 150000, current: 20000, monthly: 8000 },
-          { name: '人生第一桶金', target: 1000000, current: 100000, monthly: 18000 },
-          { name: '無痛存 30 萬', target: 300000, current: 30000, monthly: 10000 }
+          { name: '無痛存三十萬', target: 300000, current: 35000, monthly: 10000 },
+          { name: '人生第一桶金', target: 1000000, current: 120000, monthly: 18000 }
         ],
         boosters: [
-          { id: 'coffee', label: '每週少買 2 杯手搖飲／咖啡', monthly: 600 },
-          { id: 'sub', label: '取消 1 個很少用的月費訂閱', monthly: 350 },
-          { id: 'lunch', label: '每週少叫 2 次外送', monthly: 1200 },
-          { id: 'impulse', label: '網購前冷靜 24 小時（月省）', monthly: 1500 }
+          { id: 'coffee', label: '每週少買 2 杯手搖飲或咖啡', monthly: 600 },
+          { id: 'sub', label: '取消 1 個很少使用的月費訂閱', monthly: 350 },
+          { id: 'lunch', label: '每週少叫 2 次外送平台餐點', monthly: 1200 },
+          { id: 'impulse', label: '網購前冷靜 24 小時（每月平均省下）', monthly: 1500 }
         ]
       },
       USD: {
@@ -416,16 +477,16 @@
         defaultCurrent: 1500,
         defaultMonthly: 500,
         presets: [
-          { name: '旅行基金', target: 2500, current: 300, monthly: 250 },
+          { name: '旅行基金', target: 2800, current: 350, monthly: 250 },
           { name: '緊急預備金', target: 10000, current: 1500, monthly: 500 },
-          { name: '第一筆投資本金', target: 25000, current: 3000, monthly: 800 },
-          { name: '人生自由基金', target: 100000, current: 10000, monthly: 1500 }
+          { name: '第一筆投資本金', target: 25000, current: 3200, monthly: 850 },
+          { name: '財務緩衝基金', target: 100000, current: 12000, monthly: 1600 }
         ],
         boosters: [
-          { id: 'coffee', label: '每週少買 2 杯咖啡', monthly: 45 },
-          { id: 'sub', label: '取消 1 個很少用的訂閱', monthly: 20 },
-          { id: 'lunch', label: '每週自己煮飯 2 次', monthly: 100 },
-          { id: 'impulse', label: '網購前冷靜 24 小時（月省）', monthly: 80 }
+          { id: 'coffee', label: '每週少買 2 杯外賣咖啡', monthly: 45 },
+          { id: 'sub', label: '取消 1 個很少使用的月費訂閱', monthly: 20 },
+          { id: 'lunch', label: '每週自己準備午餐 2 次', monthly: 100 },
+          { id: 'impulse', label: '網購前冷靜 24 小時（每月平均省下）', monthly: 80 }
         ]
       }
     };
@@ -448,6 +509,7 @@
       resGoalTitle: document.getElementById('resGoalTitle'),
       resStatusTag: document.getElementById('resStatusTag'),
       resDate: document.getElementById('resDate'),
+      heroLiveDate: document.getElementById('heroLiveDate'),
       resDuration: document.getElementById('resDuration'),
       speedupBox: document.getElementById('speedupBox'),
       speedupHeadline: document.getElementById('speedupHeadline'),
@@ -480,8 +542,8 @@
     }
 
     function formatDuration(months) {
-      if (months === 0) return '已經達標！🎉';
-      if (!isFinite(months)) return '請增加每月存下金額';
+      if (months === 0) return '已經達標';
+      if (!isFinite(months)) return '請增加每月儲蓄金額';
       const y = Math.floor(months / 12);
       const m = months % 12;
       if (y === 0) return `${m} 個月`;
@@ -511,7 +573,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'preset-btn';
-        btn.textContent = `${p.name} (${cfg.sym}${fmt(p.target)})`;
+        btn.textContent = `${p.name}（${cfg.sym}${fmt(p.target)}）`;
         btn.onclick = () => {
           els.goalName.value = p.name;
           els.targetAmount.value = p.target;
@@ -549,7 +611,7 @@
 
     function recalculate() {
       const cfg = CURRENCIES[activeCurrency];
-      const name = els.goalName.value.trim() || '我的存錢目標';
+      const name = els.goalName.value.trim() || '我的儲蓄目標';
       const target = Math.max(0, Number(els.targetAmount.value) || 0);
       const current = Math.max(0, Number(els.currentSavings.value) || 0);
       const baseMonthly = Math.max(0, Number(els.monthlySave.value) || 0);
@@ -575,42 +637,46 @@
       els.resPct.textContent = `${pct}%`;
       els.resBar.style.width = `${pct}%`;
       els.resCurrent.textContent = `已存 ${cfg.sym}${fmt(current)}`;
-      els.resRemain.textContent = `還差 ${cfg.sym}${fmt(remain)}`;
+      els.resRemain.textContent = `尚差 ${cfg.sym}${fmt(remain)}`;
       els.resMonthlyTotal.textContent = `${cfg.sym}${fmt(totalMonthly)}`;
       els.resDaily.textContent = `${cfg.sym}${fmt(totalMonthly / 30)}`;
 
       if (target === 0) {
-        els.resStatusTag.textContent = '請輸入目標';
-        els.resDate.textContent = '--';
-        els.resDuration.textContent = '設定一個想存到的金額吧';
+        els.resStatusTag.textContent = '待輸入目標';
+        els.resDate.textContent = '請設定金額';
+        if (els.heroLiveDate) els.heroLiveDate.textContent = '待設定目標';
+        els.resDuration.textContent = '輸入你想儲到的目標總額即可試算';
         els.speedupBox.classList.remove('show');
       } else if (boostedMonths === 0) {
-        els.resStatusTag.textContent = '已達成 🎉';
-        els.resDate.textContent = '恭喜達標！';
-        els.resDuration.textContent = '你的存款已經超過設定目標了';
+        els.resStatusTag.textContent = '已經達標';
+        els.resDate.textContent = '已達成目標';
+        if (els.heroLiveDate) els.heroLiveDate.textContent = '已達成目標';
+        els.resDuration.textContent = '你目前的存款已經達到設定目標';
         els.speedupBox.classList.remove('show');
       } else if (!isFinite(boostedMonths)) {
-        els.resStatusTag.textContent = '需調整存款';
-        els.resDate.textContent = '尚未達標';
-        els.resDuration.textContent = '請輸入每月存下金額或勾選無痛加速';
+        els.resStatusTag.textContent = '需調整儲蓄';
+        els.resDate.textContent = '尚未能達標';
+        if (els.heroLiveDate) els.heroLiveDate.textContent = '需增加月儲';
+        els.resDuration.textContent = '請輸入每月固定儲蓄金額或勾選省錢習慣';
         els.speedupBox.classList.remove('show');
       } else {
         const targetDateStr = addMonthsToDate(boostedMonths);
-        els.resStatusTag.textContent = boostedMonths <= 12 ? '衝刺中 🔥' : '穩健累積 🌱';
+        els.resStatusTag.textContent = boostedMonths <= 12 ? '一年內達標' : '穩步累積中';
         els.resDate.textContent = targetDateStr;
-        els.resDuration.textContent = `距離達標還需要 ${formatDuration(boostedMonths)}`;
+        if (els.heroLiveDate) els.heroLiveDate.textContent = targetDateStr;
+        els.resDuration.textContent = `距離達標尚需 ${formatDuration(boostedMonths)}`;
 
         if (boostMonthly > 0 && isFinite(baseMonths) && baseMonths > boostedMonths) {
           const savedMonths = baseMonths - boostedMonths;
           els.speedupBox.classList.add('show');
-          els.speedupHeadline.textContent = `🚀 無痛省錢幫你提早了 ${formatDuration(savedMonths)}！`;
-          els.speedupSub.textContent = `原本需要 ${formatDuration(baseMonths)}，現在只要 ${formatDuration(boostedMonths)} 就能達標。`;
+          els.speedupHeadline.textContent = `省錢習慣幫你提早了 ${formatDuration(savedMonths)}達標`;
+          els.speedupSub.textContent = `原本需要 ${formatDuration(baseMonths)}，現在只需 ${formatDuration(boostedMonths)}即可完成。`;
         } else {
           els.speedupBox.classList.remove('show');
         }
 
         const shareUrl = window.location.origin + window.location.pathname;
-        latestShareText = `🎯 今天存了沒？我的目標：【${name}】(${cfg.sym}${fmt(target)})\n目前進度 ${pct}%，每天無痛存下 ${cfg.sym}${fmt(totalMonthly / 30)}，預計 ${targetDateStr} 達標！\n來測測你的目標倒數 👉 ${shareUrl}`;
+        latestShareText = `數簿仔 HKBookJai 儲蓄倒數｜目標：${name}（${cfg.sym}${fmt(target)}）\n目前進度 ${pct}%，平均每日儲 ${cfg.sym}${fmt(totalMonthly / 30)}，預計 ${targetDateStr} 達標。\n免費計算你的達標月份：${shareUrl}`;
       }
     }
 
@@ -639,7 +705,7 @@
       if (!latestShareText) return;
       try {
         await navigator.clipboard.writeText(latestShareText);
-        els.copyFeedback.textContent = '✅ 已複製！直接貼上 Threads / WhatsApp 即可分享';
+        els.copyFeedback.textContent = '已複製儲蓄倒數摘要，可直接貼至社交平台或通訊軟件。';
       } catch {
         const ta = document.createElement('textarea');
         ta.value = latestShareText;
@@ -647,12 +713,11 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        els.copyFeedback.textContent = '✅ 已複製！直接貼上 Threads / WhatsApp 即可分享';
+        els.copyFeedback.textContent = '已複製儲蓄倒數摘要，可直接貼至社交平台或通訊軟件。';
       }
       setTimeout(() => { els.copyFeedback.textContent = ''; }, 4000);
     };
 
-    // Init & support URL query params from other tools (e.g. hk-buy-home)
     const params = new URLSearchParams(window.location.search);
     const paramCurrency = params.get('currency');
     switchCurrency(CURRENCIES[paramCurrency] ? paramCurrency : 'HKD');
