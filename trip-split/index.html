@@ -4,18 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>旅行分帳小工具（免下載・支援日圓/台幣/韓圓・最簡轉帳）｜數簿仔 HKBookJai</title>
-  <meta name="description" content="免下載 App、免註冊！香港人去日本、台灣、韓國旅行必備 AA 分帳計算機。支援多幣種匯率自動換算港幣、自選分攤旅伴、自動計算最少轉帳次數，一鍵複製貼入 WhatsApp 群組清數！" />
-  <meta property="og:title" content="旅行分帳小工具（免下載・多幣種換算・WhatsApp 一鍵清數）" />
-  <meta property="og:description" content="免裝 App、自動儲喺瀏覽器！支援 JPY/TWD/KRW/THB/HKD，計出最簡轉帳方案，一鍵貼 WhatsApp 群組清數！" />
+  <meta name="description" content="免下載 App、免註冊。香港人去日本、台灣、韓國旅行必備 AA 分帳計算機。支援多幣種匯率自動換算港幣、自選分攤旅伴、自動計算最少轉帳次數，一鍵複製貼入群組清數。" />
+  <meta property="og:title" content="旅行分帳小工具（免下載・多幣種換算・一鍵清數）" />
+  <meta property="og:description" content="外幣消費自動換算，最少轉帳一次清數。支援日圓、台幣、韓圓、泰銖與港幣。" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0f766e" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23fbbf24'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-size='22' font-weight='800' fill='%230f766e' font-family='sans-serif'%3E%24%3C/text%3E%3C/svg%3E" />
+  <meta property="og:image" content="https://pw0501.github.io/saved-today/assets/images/trip-split.jpg" />
+  <meta name="theme-color" content="#f5f3ee" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23181818'/%3E%3Crect x='16' y='14' width='32' height='36' rx='6' stroke='%23faf9f6' stroke-width='4' fill='none'/%3E%3Cline x1='26' y1='14' x2='26' y2='50' stroke='%231d5b52' stroke-width='4'/%3E%3Cline x1='33' y1='26' x2='42' y2='26' stroke='%23faf9f6' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='33' y1='36' x2='42' y2='36' stroke='%23faf9f6' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../assets/site.css" />
   <style>
     .inline-add {
       display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: var(--sp-75);
+      margin-bottom: var(--sp-100);
     }
 
     .inline-add input {
@@ -25,15 +26,16 @@
     .btn-sm {
       border: none;
       background: var(--primary);
-      color: #ffffff;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 0 16px;
-      border-radius: var(--radius-sm);
+      color: var(--text-on-dark);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      padding: var(--sp-75) var(--sp-200);
+      border-radius: var(--rad-8);
       cursor: pointer;
       white-space: nowrap;
-      font-family: inherit;
-      transition: background 0.15s ease;
+      font-family: var(--font-main);
+      transition: background-color 300ms var(--ease-weighted);
     }
 
     .btn-sm:hover {
@@ -43,31 +45,32 @@
     .member-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: var(--sp-75);
+      margin-bottom: var(--sp-75);
     }
 
     .member-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--sp-50);
       background: var(--primary-soft);
       color: var(--primary);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 5px 10px 5px 12px;
-      border-radius: 999px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      padding: var(--sp-50) var(--sp-100);
+      border-radius: var(--rad-6);
     }
 
     .member-remove {
       border: none;
       background: transparent;
       color: var(--primary);
-      font-size: 0.95rem;
-      font-weight: 800;
+      font-size: 16px;
+      line-height: 16px;
+      font-weight: 600;
       cursor: pointer;
-      line-height: 1;
-      padding: 0 2px;
+      padding: 0 var(--sp-25);
       opacity: 0.7;
     }
 
@@ -79,22 +82,23 @@
     .split-checks {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--sp-75);
     }
 
     .split-check-label {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 999px;
+      gap: var(--sp-50);
+      padding: var(--sp-50) var(--sp-100);
+      border-radius: var(--rad-6);
       border: 1px solid var(--border);
-      background: var(--surface-soft);
-      font-size: 0.82rem;
-      font-weight: 600;
+      background: var(--bg);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
       color: var(--text);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: border-color 300ms var(--ease-weighted), background-color 300ms var(--ease-weighted);
     }
 
     .split-check-label.checked {
@@ -108,139 +112,166 @@
       cursor: pointer;
     }
 
+    .rate-panel {
+      margin-top: var(--sp-200);
+    }
+
+    .rate-panel-title {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--text-sec);
+      margin-bottom: var(--sp-100);
+    }
+
     .rate-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: var(--sp-75);
     }
 
     .rate-item {
-      background: var(--surface-soft);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-radius: var(--rad-8);
+      padding: var(--sp-75) var(--sp-100);
     }
 
     .rate-item label {
-      font-size: 0.72rem;
-      margin-bottom: 4px;
+      font-size: 12px;
+      line-height: 16px;
+      margin-bottom: var(--sp-50);
     }
 
     .rate-item input {
-      padding: 6px 8px;
-      font-size: 0.84rem;
+      padding: var(--sp-50) var(--sp-75);
+      font-size: 14px;
+      line-height: 20px;
+      background: var(--surface);
     }
 
     .settlement-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: var(--sp-75);
+      margin-bottom: var(--sp-200);
     }
 
     .settlement-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
+      gap: var(--sp-100);
+      padding: var(--sp-100) var(--sp-200);
+      border-radius: var(--rad-8);
       background: var(--accent-soft);
-      border: 1px solid #fcd34d;
-      color: #92400e;
-      font-size: 0.88rem;
-      font-weight: 700;
+      border: 1px solid #dec9a0;
+      color: var(--accent);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
     }
 
     .settlement-amt {
-      font-size: 0.96rem;
-      font-weight: 800;
+      font-family: var(--font-num);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
     .settled-ok {
-      padding: 14px;
-      border-radius: 12px;
+      padding: var(--sp-200);
+      border-radius: var(--rad-12);
       background: var(--primary-soft);
       color: var(--primary);
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: var(--sp-200);
     }
 
     .expense-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--sp-75);
     }
 
     .expense-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 11px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
+      gap: var(--sp-100);
+      padding: var(--sp-100) var(--sp-200);
+      border-radius: var(--rad-8);
+      background: var(--bg);
+      font-size: 14px;
+      line-height: 20px;
     }
 
     .expense-main {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--sp-25);
       min-width: 0;
     }
 
     .expense-title {
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text);
     }
 
     .expense-meta {
-      font-size: 0.74rem;
+      font-size: 12px;
+      line-height: 16px;
       color: var(--text-muted);
     }
 
     .expense-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--sp-100);
       flex-shrink: 0;
     }
 
     .expense-amt {
       text-align: right;
+      font-family: var(--font-num);
       font-variant-numeric: tabular-nums;
     }
 
     .expense-hkd {
-      font-weight: 800;
+      font-weight: 600;
       color: var(--text);
       display: block;
     }
 
     .expense-orig {
-      font-size: 0.72rem;
+      font-size: 12px;
+      line-height: 16px;
       color: var(--text-muted);
     }
 
     .btn-del {
-      border: none;
-      background: transparent;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--text-muted);
-      font-size: 1rem;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      padding: 4px;
-      border-radius: 6px;
+      border-radius: var(--rad-6);
+      transition: background-color 300ms var(--ease-weighted), color 300ms var(--ease-weighted);
     }
 
     .btn-del:hover {
       background: var(--danger-soft);
       color: var(--danger);
+      border-color: var(--danger);
     }
 
     .balance-pos {
@@ -254,33 +285,45 @@
     .toolbar-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--sp-75);
     }
 
     .btn-ghost {
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
+      color: var(--text-sec);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      padding: var(--sp-75) var(--sp-100);
+      border-radius: var(--rad-8);
       cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s ease;
+      font-family: var(--font-main);
+      transition: background-color 300ms var(--ease-weighted), border-color 300ms var(--ease-weighted);
     }
 
     .btn-ghost:hover {
-      border-color: var(--primary);
+      border-color: var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .btn-text-action {
+      border: none;
+      background: transparent;
       color: var(--primary);
-      background: var(--primary-soft);
+      cursor: pointer;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      font-family: var(--font-main);
     }
   </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "免下載旅行 AA 分帳小工具（支援日圓／台幣／韓圓）",
+    "name": "免下載旅行 AA 分帳小工具（支援日圓、台幣、韓圓）",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" },
@@ -288,27 +331,53 @@
   }
   </script>
 </head>
-<body data-tool-id="trip-split" data-root="../" data-footer-note="所有消費紀錄均自動儲存在你手機或電腦瀏覽器本地（localStorage），絕不上傳伺服器；外幣預設匯率僅供參考，建議按你實際唱錢或信用卡結單匯率微調。">
+<body data-tool-id="trip-split" data-root="../" data-footer-note="所有消費紀錄均自動儲存在你手機或電腦瀏覽器本地（localStorage），絕不上傳伺服器；外幣預設匯率僅供參考，建議按實際唱錢或信用卡結單匯率微調。">
   <div id="site-nav"></div>
 
   <div class="container">
-    <!-- Page Header -->
-    <header class="page-header">
-      <div class="page-title-wrap">
-        <h1>✈️ 免下載旅行 AA 分帳小工具</h1>
-        <p class="page-sub">支援日圓、台幣、韓圓等多幣種換算港幣，自動計出最少轉帳次數，一鍵貼入 WhatsApp 清數</p>
-        <div class="meta-pill-row">
-          <span class="meta-pill">📱 免裝 App・免登入</span>
-          <span class="meta-pill">💾 自動儲存唔怕唔見數</span>
-          <span class="meta-pill">⚡ 最簡轉帳路徑算法</span>
+    <!-- Editorial Photo Hero -->
+    <header class="editorial-hero">
+      <div class="hero-copy">
+        <h1>外幣消費自動換算<br>最少轉帳一次清數</h1>
+        <p class="hero-lead">
+          同朋友去日本、台灣或歐洲旅行唔使逐個裝 App。即時輸入日圓、台幣、韓圓或港幣墊支紀錄，系統自動對沖欠款並生成最簡 PayMe 與轉數快清數清單。
+        </p>
+        <div class="hero-actions">
+          <a href="#calculator-workspace" class="btn-hero">
+            <span>開始記錄旅程開支</span>
+            <svg class="icon-svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="128" y1="40" x2="128" y2="216"/><polyline points="56 144 128 216 200 144"/></svg>
+          </a>
+          <span class="hero-proof">瀏覽器自動存檔 · 支援自選個別旅伴攤分</span>
         </div>
       </div>
 
-      <div class="toolbar-row">
-        <button type="button" id="loadSampleBtn" class="btn-ghost">🇯🇵 載入東京旅行範例</button>
-        <button type="button" id="resetAllBtn" class="btn-ghost">🗑️ 清空重設</button>
+      <div class="hero-media">
+        <div class="hero-photo-frame">
+          <div class="hero-photo-inner">
+            <img src="../assets/images/trip-split.jpg" alt="京都木桌上擺放的抹茶碗、菲林相機、摺疊地圖與日圓零錢單據" width="1280" height="720" />
+          </div>
+        </div>
+        <div class="hero-caption-card">
+          <div>
+            <div class="hero-metric-label">目前旅程總消費</div>
+            <div id="heroLiveTotal" class="hero-metric-val">HK$2,219</div>
+          </div>
+          <div>
+            <div class="hero-metric-label">所需清數轉帳次數</div>
+            <div id="heroLiveTransfers" class="hero-metric-val">2 筆轉帳搞掂</div>
+          </div>
+        </div>
       </div>
     </header>
+
+    <!-- Workspace Toolbar -->
+    <div id="calculator-workspace" class="workspace-bar">
+      <div class="presets-label" style="margin-bottom: 0;">旅途帳簿管理（所有輸入自動保存於本機瀏覽器）</div>
+      <div class="toolbar-row">
+        <button type="button" id="loadSampleBtn" class="btn-ghost">載入東京旅行範例</button>
+        <button type="button" id="resetAllBtn" class="btn-ghost">清空重設帳簿</button>
+      </div>
+    </div>
 
     <!-- Main Grid -->
     <main class="grid">
@@ -321,7 +390,7 @@
 
         <div class="inline-add">
           <input id="newMemberName" type="text" placeholder="輸入旅伴名稱（例如：阿欣）" maxlength="14" />
-          <button type="button" id="addMemberBtn" class="btn-sm">+ 加入</button>
+          <button type="button" id="addMemberBtn" class="btn-sm">加入旅伴</button>
         </div>
         <div id="memberChips" class="member-chips"></div>
 
@@ -350,76 +419,76 @@
               <label for="expCurrency">幣種</label>
             </div>
             <select id="expCurrency">
-              <option value="JPY" selected>🇯🇵 JPY 日圓</option>
-              <option value="HKD">🇭🇰 HKD 港幣</option>
-              <option value="TWD">🇹🇼 TWD 台幣</option>
-              <option value="KRW">🇰🇷 KRW 韓圓</option>
-              <option value="THB">🇹🇭 THB 泰銖</option>
-              <option value="EUR">🇪🇺 EUR 歐羅</option>
-              <option value="USD">🇺🇸 USD 美金</option>
+              <option value="JPY" selected>JPY 日圓</option>
+              <option value="HKD">HKD 港幣</option>
+              <option value="TWD">TWD 台幣</option>
+              <option value="KRW">KRW 韓圓</option>
+              <option value="THB">THB 泰銖</option>
+              <option value="EUR">EUR 歐羅</option>
+              <option value="USD">USD 美金</option>
             </select>
           </div>
         </div>
 
         <div class="field">
           <div class="label-row">
-            <label for="expPayer">邊個先俾錢（墊支人）？</label>
+            <label for="expPayer">墊支付款人</label>
           </div>
           <select id="expPayer"></select>
         </div>
 
         <div class="field">
           <div class="label-row">
-            <label>邊幾個一齊攤分？（預設全員 AA）</label>
-            <button type="button" id="selectAllSplitBtn" class="chip-btn" style="border:none;background:transparent;color:var(--primary);cursor:pointer;font-size:0.76rem;font-weight:700;">全選</button>
+            <label>參與攤分旅伴（預設全員平分）</label>
+            <button type="button" id="selectAllSplitBtn" class="btn-text-action">全選全員</button>
           </div>
           <div id="splitChecks" class="split-checks"></div>
         </div>
 
         <button type="button" id="addExpenseBtn" class="btn-primary">
-          ➕ 加入消費紀錄
+          <svg class="icon-svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="128" y1="40" x2="128" y2="216"/><line x1="40" y1="128" x2="216" y2="128"/></svg>
+          <span>加入消費紀錄</span>
         </button>
 
         <div class="divider"></div>
 
-        <details>
-          <summary style="font-size:0.86rem;font-weight:700;cursor:pointer;color:var(--text-muted);">
-            💱 調整外幣兌港幣（HKD）匯率設定
-          </summary>
-          <div id="rateGrid" class="rate-grid" style="margin-top:12px;"></div>
-        </details>
+        <div class="rate-panel">
+          <div class="rate-panel-title">外幣兌港幣（HKD）自訂匯率</div>
+          <div id="rateGrid" class="rate-grid"></div>
+        </div>
       </section>
 
       <!-- Right: Settlement & Expenses -->
       <section class="result-col">
         <div class="card">
           <div class="hero-box">
-            <div class="hero-label">旅程總消費（已換算港幣）</div>
+            <div class="hero-label">旅程總消費（已折算港幣）</div>
             <div id="resTotalHkd" class="hero-big">HK$0</div>
             <div id="resPerPersonAvg" class="hero-sub">共 0 筆紀錄・人均消費 HK$0</div>
           </div>
 
-          <div class="section-title" style="margin-bottom:10px;">
-            <span>⚡ 最簡轉帳清數方案（PayMe / FPS）</span>
+          <div class="section-title">
+            <span>最簡轉帳清數方案（PayMe 或 FPS）</span>
             <span id="transferCountBadge" class="status-pill">0 筆轉帳</span>
           </div>
           <div id="settlementBox"></div>
 
-          <div class="section-title" style="margin-bottom:10px;">
-            <span>👥 每人墊支與淨額明細</span>
+          <div class="section-title">
+            <span>每人墊支與淨額明細</span>
           </div>
           <div id="memberSummaryList" class="breakdown-list"></div>
 
           <button type="button" id="copyWhatsappBtn" class="btn-primary">
-            📋 一鍵複製清數明細（貼入 WhatsApp 群組）
+            <svg class="icon-svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="88" y="88" width="128" height="128" rx="12"/><path d="M168,88V52a12,12,0,0,0-12-12H52A12,12,0,0,0,40,52V156a12,12,0,0,0,12,12H88"/></svg>
+            <span>複製清數明細貼入群組</span>
           </button>
           <div id="copyFeedback" class="feedback"></div>
         </div>
 
         <!-- Expense History Card -->
         <div class="card">
-          <div class="section-title" style="margin-bottom:12px;">
-            <span>🧾 已記錄消費清單</span>
+          <div class="section-title">
+            <span>已記錄消費清單</span>
             <span id="expenseCountBadge" class="val-badge">0 筆</span>
           </div>
           <div id="expenseList" class="expense-list"></div>
@@ -427,31 +496,28 @@
       </section>
     </main>
 
-    <!-- Shared Tool Hub Directory -->
+    <!-- Shared Photographic Tool Bento Showcase -->
     <div id="site-tool-hub"></div>
 
-    <!-- SEO FAQ Section -->
-    <section class="seo-section" aria-label="旅行分帳常見問題">
-      <h2>❓ 旅行分帳常見問題</h2>
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>點解唔使每人互相轉帳？「最簡轉帳方案」係點計？</summary>
-          <div class="faq-body">
-            如果 4 個人去旅行各自墊支咗唔同餐飯同車費，逐筆找數會好混亂。本工具會先計出每個人「總墊支 − 總應付」嘅淨額，再用最少轉帳路徑算法，自動將應收款同應付款配對，通常 4 個人最多只需 2 至 3 筆 PayMe / FPS 轉帳就可以一次清晒數。
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>關咗網頁或者重新整理，入咗嘅帳目會唔會唔見？</summary>
-          <div class="faq-body">
-            不會。你輸入嘅旅伴名單、匯率同每一筆消費都會自動儲存在你瀏覽器本地的 <code>localStorage</code>，下次開返同一個網頁會自動恢復，完全無須註冊帳號，亦唔會將資料上傳去任何伺服器。
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>如果其中一餐有人無食（或者有人自己買手信），點樣分帳？</summary>
-          <div class="faq-body">
-            新增消費時，喺「邊幾個一齊攤分？」一欄取消勾選無參與該筆消費嘅旅伴即可，系統只會將該筆金額平分俾有勾選嘅人。
-          </div>
-        </details>
+    <!-- Side-by-Side Editorial FAQ Section -->
+    <section class="seo-section reveal-on-scroll" aria-label="旅行分帳常見問題">
+      <div class="seo-intro">
+        <h2>旅途外幣分帳常見問題</h2>
+        <p>關於最少轉帳對沖算法、本機儲存機制與不平均消費攤分的實用說明。</p>
+      </div>
+      <div class="faq-editorial-list">
+        <div class="faq-entry">
+          <h3 class="faq-q">為何無須每人逐筆互相轉帳？最簡轉帳方案是如何運作的？</h3>
+          <p class="faq-a">當四位朋友各自墊支不同餐飲及交通費時，逐單找數既繁複又容易計錯。系統會先算出每人「總墊支減總應付」的港幣淨額，再自動配對最大欠款人與最大墊支人，四人同行最多只需兩至三筆轉帳即可一次清帳。</p>
+        </div>
+        <div class="faq-entry">
+          <h3 class="faq-q">關閉瀏覽器或重新整理網頁後，已輸入的消費紀錄會消失嗎？</h3>
+          <p class="faq-a">不會。旅伴名單、自訂匯率及每一筆消費均會即時保存在你裝置瀏覽器的 localStorage 內，下次打開同一網址便會自動載入，無須註冊登入，資料亦不會傳送至外部伺服器。</p>
+        </div>
+        <div class="faq-entry">
+          <h3 class="faq-q">如果某餐宵夜只有兩個人食，應該怎樣記錄？</h3>
+          <p class="faq-a">在新增消費時，於「參與攤分旅伴」一欄取消勾選沒有參與該筆消費的朋友，系統便只會將該筆金額平分給有勾選的旅伴。</p>
+        </div>
       </div>
     </section>
 
@@ -463,7 +529,6 @@
   <script>
     const STORAGE_KEY = 'saved_today_trip_split_v1';
 
-    // 1 外幣 = X HKD (參考匯率，可自訂)
     const DEFAULT_RATES = {
       HKD: 1,
       JPY: 0.052,
@@ -482,6 +547,8 @@
       EUR: '1 EUR 歐羅',
       USD: '1 USD 美金'
     };
+
+    const TRASH_SVG = '<svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="216" y1="56" x2="40" y2="56"/><line x1="104" y1="104" x2="104" y2="168"/><line x1="152" y1="104" x2="152" y2="168"/><path d="M200,56V208a8,8,0,0,1-8,8H64a8,8,0,0,1-8-8V56"/></svg>';
 
     function createSampleState() {
       return {
@@ -524,6 +591,8 @@
     }
 
     const els = {
+      heroLiveTotal: document.getElementById('heroLiveTotal'),
+      heroLiveTransfers: document.getElementById('heroLiveTransfers'),
       newMemberName: document.getElementById('newMemberName'),
       addMemberBtn: document.getElementById('addMemberBtn'),
       memberCountBadge: document.getElementById('memberCountBadge'),
@@ -568,7 +637,7 @@
         const div = document.createElement('div');
         div.className = 'rate-item';
         div.innerHTML = `
-          <label for="rate_${code}">${CURRENCY_LABELS[code]} → HK$</label>
+          <label for="rate_${code}">${CURRENCY_LABELS[code]} 兌 HK$</label>
           <input id="rate_${code}" type="number" step="0.0001" min="0.0001" value="${state.rates[code]}" />
         `;
         div.querySelector('input').addEventListener('input', (e) => {
@@ -586,7 +655,6 @@
     function renderMembersAndForm() {
       els.memberCountBadge.textContent = `${state.members.length} 人`;
 
-      // Member chips
       els.memberChips.innerHTML = '';
       state.members.forEach(name => {
         const chip = document.createElement('span');
@@ -615,7 +683,6 @@
         els.memberChips.appendChild(chip);
       });
 
-      // Payer dropdown
       const prevPayer = els.expPayer.value;
       els.expPayer.innerHTML = state.members
         .map(m => `<option value="${m}">${m}</option>`)
@@ -624,8 +691,6 @@
         els.expPayer.value = prevPayer;
       }
 
-      // Split checkboxes
-      // Ensure selectedSplit only contains valid members
       selectedSplit = new Set([...selectedSplit].filter(m => state.members.includes(m)));
       if (selectedSplit.size === 0 && state.members.length > 0) {
         state.members.forEach(m => selectedSplit.add(m));
@@ -646,9 +711,6 @@
       });
     }
 
-    /**
-     * Greedy minimum-transfer settlement algorithm
-     */
     function computeSettlements(balances) {
       const debtors = [];
       const creditors = [];
@@ -704,33 +766,34 @@
 
       const transfers = computeSettlements(balances);
 
-      // Hero
       const perPerson = state.members.length > 0 ? totalHkd / state.members.length : 0;
       els.resTotalHkd.textContent = `HK$${fmt(totalHkd)}`;
+      if (els.heroLiveTotal) els.heroLiveTotal.textContent = `HK$${fmt(totalHkd)}`;
+      if (els.heroLiveTransfers) {
+        els.heroLiveTransfers.textContent = transfers.length === 0 ? '已完全平帳' : `${transfers.length} 筆轉帳搞掂`;
+      }
       els.resPerPersonAvg.textContent = `共 ${state.expenses.length} 筆紀錄・人均消費約 HK$${fmt(perPerson)}`;
 
-      // Settlements
       els.transferCountBadge.textContent = `${transfers.length} 筆轉帳`;
       if (transfers.length === 0) {
-        els.settlementBox.innerHTML = `<div class="settled-ok">✅ 目前帳目已經完全平衡，無須轉帳！</div>`;
+        els.settlementBox.innerHTML = `<div class="settled-ok">目前帳目已經完全平衡，無須任何轉帳。</div>`;
       } else {
         els.settlementBox.innerHTML = `<div class="settlement-list">${
           transfers.map(t => `
             <div class="settlement-row">
-              <span>${t.from} ➔ 轉帳俾 ${t.to}</span>
+              <span>${t.from} 轉帳給 ${t.to}</span>
               <span class="settlement-amt">HK$${fmtDec(t.amount)}</span>
             </div>
           `).join('')
         }</div>`;
       }
 
-      // Member Summary
       els.memberSummaryList.innerHTML = state.members.map(m => {
         const net = balances[m];
         const cls = net > 0.5 ? 'balance-pos' : (net < -0.5 ? 'balance-neg' : '');
         const netLabel = net > 0.5
           ? `應收 +HK$${fmtDec(net)}`
-          : (net < -0.5 ? `應付 -HK$${fmtDec(-net)}` : '已平帳 HK$0');
+          : (net < -0.5 ? `應付 HK$${fmtDec(-net)}` : '已平帳 HK$0');
         return `
           <div class="breakdown-row">
             <div class="breakdown-name">
@@ -742,10 +805,9 @@
         `;
       }).join('');
 
-      // Expense History
       els.expenseCountBadge.textContent = `${state.expenses.length} 筆`;
       if (state.expenses.length === 0) {
-        els.expenseList.innerHTML = `<div style="text-align:center;color:var(--text-muted);font-size:0.84rem;padding:16px 0;">未有消費紀錄，喺左邊新增第一筆吧！</div>`;
+        els.expenseList.innerHTML = `<div class="settled-ok" style="background:var(--bg);color:var(--text-muted);margin-bottom:0;">尚未有消費紀錄，可在左側輸入第一筆旅途開支。</div>`;
       } else {
         els.expenseList.innerHTML = '';
         [...state.expenses].reverse().forEach(exp => {
@@ -762,7 +824,7 @@
                 <span class="expense-hkd">HK$${fmtDec(hkd)}</span>
                 ${exp.currency !== 'HKD' ? `<span class="expense-orig">${exp.currency} ${fmt(exp.amount)}</span>` : ''}
               </div>
-              <button type="button" class="btn-del" aria-label="刪除紀錄">🗑️</button>
+              <button type="button" class="btn-del" aria-label="刪除此筆消費">${TRASH_SVG}</button>
             </div>
           `;
           row.querySelector('.btn-del').onclick = () => {
@@ -774,22 +836,20 @@
         });
       }
 
-      // Build WhatsApp Copy Text
       const shareUrl = window.location.origin + window.location.pathname;
       const transferLines = transfers.length > 0
-        ? transfers.map((t, idx) => `${idx + 1}. ${t.from} ➔ 轉帳 HK$${fmtDec(t.amount)} 俾 ${t.to}`).join('\n')
-        : '✅ 大家已經平帳，唔使轉錢！';
+        ? transfers.map((t, idx) => `${idx + 1}. ${t.from} 轉帳 HK$${fmtDec(t.amount)} 給 ${t.to}`).join('\n')
+        : '所有旅伴帳目已經平衡，無須轉帳。';
       const memberLines = state.members.map(m => `• ${m}：已付 HK$${fmt(paid[m])}｜應攤 HK$${fmt(owed[m])}`).join('\n');
 
       latestWhatsappText = [
-        `✈️ 旅行 AA 分帳清數表（總消費 HK$${fmt(totalHkd)}）`,
-        `━━━━━━━━━━━━━━`,
-        `⚡ 最簡轉帳方案（PayMe / FPS）：`,
+        `數簿仔 HKBookJai 旅行分帳清數表（總消費 HK$${fmt(totalHkd)}）`,
+        `最簡轉帳方案（PayMe / FPS）：`,
         transferLines,
         ``,
-        `👥 每人明細：`,
+        `每人明細：`,
         memberLines,
-        `免費免下載分帳工具 👉 ${shareUrl}`
+        `免費免下載分帳工具：${shareUrl}`
       ].join('\n');
     }
 
@@ -799,7 +859,6 @@
       renderResults();
     }
 
-    // Event Listeners
     els.addMemberBtn.onclick = () => {
       const name = els.newMemberName.value.trim();
       if (!name) return;
@@ -834,7 +893,7 @@
       const splitAmong = [...selectedSplit].filter(m => state.members.includes(m));
 
       if (!amount || amount <= 0 || !payer || splitAmong.length === 0) {
-        els.copyFeedback.textContent = '⚠️ 請輸入大於 0 的金額並至少勾選 1 位分攤旅伴';
+        els.copyFeedback.textContent = '請輸入大於 0 的消費金額，並至少勾選一位參與攤分的旅伴。';
         setTimeout(() => { els.copyFeedback.textContent = ''; }, 3000);
         return;
       }
@@ -876,7 +935,7 @@
       if (!latestWhatsappText) return;
       try {
         await navigator.clipboard.writeText(latestWhatsappText);
-        els.copyFeedback.textContent = '✅ 已複製清數明細！直接貼入 WhatsApp 群組即可';
+        els.copyFeedback.textContent = '已複製清數明細，可直接貼入群組。';
       } catch {
         const ta = document.createElement('textarea');
         ta.value = latestWhatsappText;
@@ -884,7 +943,7 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        els.copyFeedback.textContent = '✅ 已複製清數明細！直接貼入 WhatsApp 群組即可';
+        els.copyFeedback.textContent = '已複製清數明細，可直接貼入群組。';
       }
       setTimeout(() => { els.copyFeedback.textContent = ''; }, 4000);
     };
