@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港網店／IG Shop 利潤與定價計算器（保本 ROAS・手續費・毛利率）｜今天存了沒</title>
+  <meta name="description" content="專為香港 IG Shop、Shopify、Shopline、HKTVmall 及 Carousell 賣家而設嘅免費網店利潤計算機！一秒計清入貨、集運、支付手續費、廣告費、保本 ROAS、每月損益平衡銷量及建議定價。" />
+  <meta property="og:title" content="香港網店／IG Shop 利潤與定價計算器（保本 ROAS・毛利率）" />
+  <meta property="og:description" content="避免賣得越多蝕得越多！一次計清入貨、運費、Stripe/PayPal手續費、廣告 CPA 同保本 ROAS。" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23fbbf24'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-size='22' font-weight='800' fill='%230f766e' font-family='sans-serif'%3E%24%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <style>
+    .hero-box.loss {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+    }
+
+    .bar-wrap {
+      margin-bottom: 14px;
+    }
+
+    .profit-bar {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .profit-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .monthly-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .monthly-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .monthly-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .monthly-big {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .monthly-big.neg {
+      color: var(--danger);
+    }
+
+    .monthly-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "香港網店／IG Shop 利潤與定價計算器",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" },
+    "inLanguage": "zh-Hant-HK"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "乜嘢係保本 ROAS（Break-even ROAS）？點解開網店一定要計？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "保本 ROAS 指你每投入 $1 廣告費，最少要帶返幾多蚊營業額先唔會蝕錢。計算公式為：商品售價 ÷（商品售價 − 入貨、運費、手續費及損耗等變動成本）。只要實際廣告 ROAS 高過保本 ROAS，每多出一張單就會賺錢。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "香港網店常見嘅收款手續費係幾多？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "FPS 轉數快及個人 PayMe 一般免手續費（0%）；PayMe for Business 約 1.2%–1.5%；Stripe 香港信用卡收款一般為 3.4% + HK$2.35；PayPal 商業收款約 3.9% + HK$2.35；HKTVmall 等大型電商平台佣金則視乎品類約 15%–25%。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-tool-id="shop-profit" data-root="../" data-footer-note="所有成本及利潤試算均於瀏覽器本地完成，絕不上傳商業機密數據；收款手續費及平台佣金僅供參考，請以你所屬收款商及平台合約為準。">
+  <div id="site-nav"></div>
+
+  <div class="container">
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="page-title-wrap">
+        <h1>🛍️ 香港網店／IG Shop 利潤與定價計算器</h1>
+        <p class="page-sub">一秒計清入貨、運費、收款手續費、廣告費、保本 ROAS 及每月損益平衡銷量</p>
+        <div class="meta-pill-row">
+          <span class="meta-pill">📊 自動計算保本 ROAS</span>
+          <span class="meta-pill">💳 內置 FPS / Stripe / PayPal / HKTVmall 費率</span>
+          <span class="meta-pill">🔒 商業數據 100% 本地運算</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Presets -->
+    <div class="presets-wrap">
+      <div class="presets-label">✨ 一鍵套用香港常見網店模式：</div>
+      <div id="presets" class="presets"></div>
+    </div>
+
+    <!-- Main Grid -->
+    <main class="grid">
+      <!-- Left: Inputs -->
+      <section class="card">
+        <div class="section-title">
+          <span>1. 商品定價與直接成本（每件）</span>
+          <span id="grossMarginBadge" class="status-pill">毛利率 --%</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="label-row">
+              <label for="sellPrice">商品售價（HK$）</label>
+            </div>
+            <input id="sellPrice" type="number" min="0" step="10" value="299" />
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="unitCost">單件入貨成本（HK$）</label>
+            </div>
+            <input id="unitCost" type="number" min="0" step="5" value="85" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="label-row">
+              <label for="inboundShip">國際集運／頭程運費（HK$）</label>
+            </div>
+            <input id="inboundShip" type="number" min="0" step="1" value="18" />
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="packaging">包裝耗材（盒/袋/貼紙 HK$）</label>
+            </div>
+            <input id="packaging" type="number" min="0" step="1" value="6" />
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="localShip">賣家承擔本地運費（HK$）</label>
+            <span class="field-hint" style="margin:0;">順豐到付／面交可設 0</span>
+          </div>
+          <input id="localShip" type="number" min="0" step="1" value="22" />
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-title">
+          <span>2. 平台／收款手續費 ＆ 廣告費</span>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="channelPreset">收款／平台費率預設</label>
+          </div>
+          <select id="channelPreset">
+            <option value="fps" selected>PayMe / FPS 轉數快（0%）</option>
+            <option value="paymebiz">PayMe for Business（1.5%）</option>
+            <option value="stripe">Shopify / Shopline + Stripe 信用卡（3.4% + $2.35）</option>
+            <option value="paypal">PayPal 商業收款（3.9% + $2.35）</option>
+            <option value="hktvmall">HKTVmall 參考佣金（20%）</option>
+            <option value="custom">自訂費率</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="label-row">
+              <label for="feePct">平台／收款抽成（%）</label>
+            </div>
+            <input id="feePct" type="number" min="0" max="60" step="0.1" value="0" />
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="feeFixed">每單固定手續費（HK$）</label>
+            </div>
+            <input id="feeFixed" type="number" min="0" step="0.05" value="0" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="label-row">
+              <label for="adCpa">每單廣告成本 CPA（HK$）</label>
+            </div>
+            <input id="adCpa" type="number" min="0" step="5" value="45" />
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="returnRate">預計退換貨／損耗率（%）</label>
+            </div>
+            <input id="returnRate" type="number" min="0" max="30" step="0.5" value="2" />
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-title">
+          <span>3. 每月營運規模試算</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="label-row">
+              <label for="monthlyUnits">預計每月銷量（件）</label>
+            </div>
+            <input id="monthlyUnits" type="number" min="0" step="10" value="100" />
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="fixedCost">每月固定開支（月費/倉租 HK$）</label>
+            </div>
+            <input id="fixedCost" type="number" min="0" step="100" value="1500" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Results -->
+      <section class="result-col">
+        <div class="card">
+          <div id="heroBox" class="hero-box">
+            <div class="hero-label">每賣 1 件淨利潤（已扣入貨、運費、手續費及廣告）</div>
+            <div id="resUnitProfit" class="hero-big">HK$--</div>
+            <div id="resMarginSub" class="hero-sub">淨利率 --%・廣告前毛利率 --%</div>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-stat">
+              <div class="mini-label">保本 ROAS（廣告回報底線）</div>
+              <div id="resBreakevenRoas" class="mini-val">--</div>
+              <div id="resMaxCpa" class="mini-sub">廣告費上限 HK$--/單</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-label">每月損益平衡銷量</div>
+              <div id="resBreakevenUnits" class="mini-val">--</div>
+              <div class="mini-sub">賣夠此數即覆蓋月費</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-label">每單總成本（含廣告）</div>
+              <div id="resUnitTotalCost" class="mini-val">--</div>
+              <div id="resCostRatio" class="mini-sub">佔售價 --%</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-label">目標 30% 淨利率建議售價</div>
+              <div id="resSuggestedPrice" class="mini-val">--</div>
+              <div class="mini-sub">按現有成本反推定價</div>
+            </div>
+          </div>
+
+          <!-- Visual Cost Bar -->
+          <div class="bar-wrap">
+            <div id="profitBar" class="profit-bar" aria-label="單件售價結構比例"></div>
+            <div class="bar-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#0f766e;"></span>淨利潤</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#3b82f6;"></span>入貨與運費包裝</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span>手續費與損耗</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span>廣告 CPA</span>
+            </div>
+          </div>
+
+          <div class="breakdown-list">
+            <div class="breakdown-row">
+              <div class="breakdown-name">
+                <span>入貨＋集運＋包裝＋本地運費</span>
+                <span class="breakdown-note">產品及物流直接成本</span>
+              </div>
+              <span id="bdProductCost" class="breakdown-val">--</span>
+            </div>
+            <div class="breakdown-row">
+              <div class="breakdown-name">
+                <span>平台／收款手續費</span>
+                <span id="bdFeeNote" class="breakdown-note">0%</span>
+              </div>
+              <span id="bdFee" class="breakdown-val">--</span>
+            </div>
+            <div class="breakdown-row">
+              <div class="breakdown-name">
+                <span>預計退換貨／損耗攤分</span>
+                <span id="bdReturnNote" class="breakdown-note">2%</span>
+              </div>
+              <span id="bdReturn" class="breakdown-val">--</span>
+            </div>
+            <div class="breakdown-row">
+              <div class="breakdown-name">
+                <span>廣告獲客成本（CPA）</span>
+                <span id="bdAdNote" class="breakdown-note">目前 ROAS --</span>
+              </div>
+              <span id="bdAd" class="breakdown-val">--</span>
+            </div>
+            <div class="breakdown-row total">
+              <span>每單淨利潤</span>
+              <span id="bdUnitNet" class="breakdown-val">--</span>
+            </div>
+          </div>
+
+          <button type="button" id="copyResultBtn" class="btn-primary">
+            📋 複製網店定價與利潤分析
+          </button>
+          <div id="copyFeedback" class="feedback"></div>
+        </div>
+
+        <!-- Monthly Projection Card -->
+        <div class="monthly-card">
+          <div class="monthly-top">
+            <span class="monthly-title">📈 預計每月總淨利潤（扣除固定月費後）</span>
+            <span id="monthlyRevBadge" class="status-pill">月營業額 HK$--</span>
+          </div>
+          <div id="resMonthlyNet" class="monthly-big">HK$--</div>
+          <div id="resMonthlySub" class="monthly-sub">月售 100 件・扣固定開支 HK$1,500</div>
+
+          <a id="syncProfitGoalLink" href="../" class="btn-secondary">
+            🎯 用「存錢倒數」計下靠網店幾耐儲到第一桶金 →
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Tool Hub Directory -->
+    <div id="site-tool-hub"></div>
+
+    <!-- SEO FAQ Section -->
+    <section class="seo-section" aria-label="網店利潤計算常見問題">
+      <h2>❓ 香港開網店／IG Shop 定價與利潤常見問題</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>保本 ROAS（Break-even ROAS）點樣睇先唔會落廣告蝕錢？</summary>
+          <div class="faq-body">
+            假設你件貨賣 $299，扣晒入貨、運費、包裝、手續費同損耗後剩低 $162（廣告前毛利），咁保本 ROAS 就係 <code>299 ÷ 162 = 1.85</code>。即係只要你嘅 IG / Facebook 廣告回報率（ROAS）高過 <strong>1.85</strong>，每一張廣告單都係有錢賺；低過 1.85 就會越賣越蝕。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>點解好多 IG Shop 營業額高但最後無錢剩？</summary>
+          <div class="faq-body">
+            最常見係漏計「隱性成本」：包括國際集運材積重費、包裝盒／氣泡紙、包郵順豐運費、Stripe／PayPal 收款手續費、退換貨損耗，以及網店平台月費。建議上架新產品前先用本計算器核對每單淨利率，一般健康電商建議預留最少 25%–35% 淨利率先有空間做推廣折扣。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>「目標 30% 淨利率建議售價」係點反推出嚟？</summary>
+          <div class="faq-body">
+            系統會根據你輸入嘅固定直接成本（入貨＋運費＋包裝＋固定手續費＋廣告 CPA），扣減抽成百分比、退換貨率及 30% 目標淨利率，自動反推一個能守住 30% 實質淨利率嘅最低參考定價。
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="../assets/tools-registry.js"></script>
+  <script src="../assets/site-shell.js"></script>
+  <script>
+    const CHANNEL_RATES = {
+      fps: { pct: 0, fixed: 0 },
+      paymebiz: { pct: 1.5, fixed: 0 },
+      stripe: { pct: 3.4, fixed: 2.35 },
+      paypal: { pct: 3.9, fixed: 2.35 },
+      hktvmall: { pct: 20, fixed: 0 }
+    };
+
+    const PRESETS = [
+      { label: 'IG Shop（FPS 免手續費）', price: 299, cost: 85, inbound: 18, pack: 6, local: 22, channel: 'fps', ad: 45, ret: 2, units: 100, fixed: 1500 },
+      { label: 'Shopify（Stripe 3.4%）', price: 480, cost: 130, inbound: 25, pack: 10, local: 30, channel: 'stripe', ad: 80, ret: 2, units: 120, fixed: 2500 },
+      { label: 'HKTVmall（20% 佣金）', price: 350, cost: 95, inbound: 15, pack: 8, local: 12, channel: 'hktvmall', ad: 30, ret: 3, units: 150, fixed: 2000 },
+      { label: 'Carousell 副業代購', price: 199, cost: 90, inbound: 15, pack: 4, local: 0, channel: 'fps', ad: 0, ret: 1, units: 40, fixed: 0 }
+    ];
+
+    let latestCopyText = '';
+
+    const els = {
+      presets: document.getElementById('presets'),
+      grossMarginBadge: document.getElementById('grossMarginBadge'),
+      sellPrice: document.getElementById('sellPrice'),
+      unitCost: document.getElementById('unitCost'),
+      inboundShip: document.getElementById('inboundShip'),
+      packaging: document.getElementById('packaging'),
+      localShip: document.getElementById('localShip'),
+      channelPreset: document.getElementById('channelPreset'),
+      feePct: document.getElementById('feePct'),
+      feeFixed: document.getElementById('feeFixed'),
+      adCpa: document.getElementById('adCpa'),
+      returnRate: document.getElementById('returnRate'),
+      monthlyUnits: document.getElementById('monthlyUnits'),
+      fixedCost: document.getElementById('fixedCost'),
+      heroBox: document.getElementById('heroBox'),
+      resUnitProfit: document.getElementById('resUnitProfit'),
+      resMarginSub: document.getElementById('resMarginSub'),
+      resBreakevenRoas: document.getElementById('resBreakevenRoas'),
+      resMaxCpa: document.getElementById('resMaxCpa'),
+      resBreakevenUnits: document.getElementById('resBreakevenUnits'),
+      resUnitTotalCost: document.getElementById('resUnitTotalCost'),
+      resCostRatio: document.getElementById('resCostRatio'),
+      resSuggestedPrice: document.getElementById('resSuggestedPrice'),
+      profitBar: document.getElementById('profitBar'),
+      bdProductCost: document.getElementById('bdProductCost'),
+      bdFee: document.getElementById('bdFee'),
+      bdFeeNote: document.getElementById('bdFeeNote'),
+      bdReturn: document.getElementById('bdReturn'),
+      bdReturnNote: document.getElementById('bdReturnNote'),
+      bdAd: document.getElementById('bdAd'),
+      bdAdNote: document.getElementById('bdAdNote'),
+      bdUnitNet: document.getElementById('bdUnitNet'),
+      copyResultBtn: document.getElementById('copyResultBtn'),
+      copyFeedback: document.getElementById('copyFeedback'),
+      monthlyRevBadge: document.getElementById('monthlyRevBadge'),
+      resMonthlyNet: document.getElementById('resMonthlyNet'),
+      resMonthlySub: document.getElementById('resMonthlySub'),
+      syncProfitGoalLink: document.getElementById('syncProfitGoalLink')
+    };
+
+    function fmt(n) {
+      return Math.round(n).toLocaleString('en-US');
+    }
+
+    function fmtDec(n) {
+      return Number(n).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
+    function renderPresets() {
+      els.presets.innerHTML = '';
+      PRESETS.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset-btn';
+        btn.textContent = p.label;
+        btn.onclick = () => {
+          els.sellPrice.value = p.price;
+          els.unitCost.value = p.cost;
+          els.inboundShip.value = p.inbound;
+          els.packaging.value = p.pack;
+          els.localShip.value = p.local;
+          els.channelPreset.value = p.channel;
+          els.feePct.value = CHANNEL_RATES[p.channel].pct;
+          els.feeFixed.value = CHANNEL_RATES[p.channel].fixed;
+          els.adCpa.value = p.ad;
+          els.returnRate.value = p.ret;
+          els.monthlyUnits.value = p.units;
+          els.fixedCost.value = p.fixed;
+          recalculate();
+        };
+        els.presets.appendChild(btn);
+      });
+    }
+
+    function recalculate() {
+      const price = Math.max(0, Number(els.sellPrice.value) || 0);
+      const unitCost = Math.max(0, Number(els.unitCost.value) || 0);
+      const inbound = Math.max(0, Number(els.inboundShip.value) || 0);
+      const pack = Math.max(0, Number(els.packaging.value) || 0);
+      const localShip = Math.max(0, Number(els.localShip.value) || 0);
+      const feePct = Math.max(0, Number(els.feePct.value) || 0);
+      const feeFixed = Math.max(0, Number(els.feeFixed.value) || 0);
+      const adCpa = Math.max(0, Number(els.adCpa.value) || 0);
+      const retPct = Math.max(0, Number(els.returnRate.value) || 0);
+      const units = Math.max(0, Number(els.monthlyUnits.value) || 0);
+      const fixedMonthly = Math.max(0, Number(els.fixedCost.value) || 0);
+
+      const productLogistics = unitCost + inbound + pack + localShip;
+      const paymentFee = price * (feePct / 100) + feeFixed;
+      const returnLoss = price * (retPct / 100);
+      const preAdCost = productLogistics + paymentFee + returnLoss;
+      const preAdProfit = price - preAdCost;
+      const totalUnitCost = preAdCost + adCpa;
+      const unitNetProfit = price - totalUnitCost;
+
+      const grossMarginPct = price > 0 ? (preAdProfit / price) * 100 : 0;
+      const netMarginPct = price > 0 ? (unitNetProfit / price) * 100 : 0;
+      const costRatioPct = price > 0 ? (totalUnitCost / price) * 100 : 0;
+
+      // Break-even ROAS = price / preAdProfit
+      const breakevenRoas = preAdProfit > 0 ? price / preAdProfit : Infinity;
+      const currentRoas = adCpa > 0 ? price / adCpa : Infinity;
+
+      // Monthly break-even units
+      const breakevenUnits = unitNetProfit > 0 ? Math.ceil(fixedMonthly / unitNetProfit) : Infinity;
+
+      // Monthly totals
+      const monthlyRevenue = price * units;
+      const monthlyNetProfit = unitNetProfit * units - fixedMonthly;
+
+      // Suggested price for 30% net margin:
+      // P * (1 - feePct/100 - retPct/100 - 0.30) = productLogistics + feeFixed + adCpa
+      const targetDenom = 1 - (feePct / 100) - (retPct / 100) - 0.30;
+      const suggestedPrice = targetDenom > 0.05
+        ? Math.ceil((productLogistics + feeFixed + adCpa) / targetDenom)
+        : Infinity;
+
+      // Badges & Hero
+      els.grossMarginBadge.textContent = `廣告前毛利率 ${grossMarginPct.toFixed(1)}%`;
+      els.grossMarginBadge.className = grossMarginPct >= 30 ? 'status-pill' : 'status-pill warn';
+
+      els.heroBox.classList.toggle('loss', unitNetProfit < 0);
+      els.resUnitProfit.textContent = `${unitNetProfit < 0 ? '-' : ''}HK$${fmtDec(Math.abs(unitNetProfit))}`;
+      els.resMarginSub.textContent = `每單淨利率 ${netMarginPct.toFixed(1)}%・廣告前毛利率 ${grossMarginPct.toFixed(1)}%`;
+
+      // Mini stats
+      els.resBreakevenRoas.textContent = isFinite(breakevenRoas) ? `${breakevenRoas.toFixed(2)}x` : '無法保本';
+      els.resMaxCpa.textContent = preAdProfit > 0 ? `單件廣告上限 HK$${fmtDec(preAdProfit)}` : '售價未夠覆蓋成本';
+
+      els.resBreakevenUnits.textContent = fixedMonthly === 0
+        ? (unitNetProfit > 0 ? '1 件即賺' : '無法回本')
+        : (isFinite(breakevenUnits) ? `${fmt(breakevenUnits)} 件 / 月` : '無法回本');
+
+      els.resUnitTotalCost.textContent = `HK$${fmtDec(totalUnitCost)}`;
+      els.resCostRatio.textContent = `佔售價 ${costRatioPct.toFixed(1)}%`;
+
+      els.resSuggestedPrice.textContent = isFinite(suggestedPrice) ? `HK$${fmt(suggestedPrice)}` : '成本佔比過高';
+
+      // Breakdown
+      els.bdProductCost.textContent = `HK$${fmtDec(productLogistics)}`;
+      els.bdFee.textContent = `HK$${fmtDec(paymentFee)}`;
+      els.bdFeeNote.textContent = feeFixed > 0 ? `${feePct}% + HK$${feeFixed}` : `${feePct}%`;
+      els.bdReturn.textContent = `HK$${fmtDec(returnLoss)}`;
+      els.bdReturnNote.textContent = `售價 × ${retPct}%`;
+      els.bdAd.textContent = `HK$${fmtDec(adCpa)}`;
+      els.bdAdNote.textContent = adCpa === 0 ? '自然流量（免廣告費）' : `目前廣告 ROAS：${currentRoas.toFixed(2)}x`;
+      els.bdUnitNet.textContent = `${unitNetProfit < 0 ? '-' : ''}HK$${fmtDec(Math.abs(unitNetProfit))}`;
+
+      // Visual Bar
+      const denom = Math.max(1, price, totalUnitCost);
+      const segs = [
+        { val: Math.max(0, unitNetProfit), color: '#0f766e' },
+        { val: productLogistics, color: '#3b82f6' },
+        { val: paymentFee + returnLoss, color: '#f59e0b' },
+        { val: adCpa, color: '#ef4444' }
+      ];
+      els.profitBar.innerHTML = segs
+        .filter(s => s.val > 0)
+        .map(s => `<div class="profit-seg" style="width:${(s.val / denom) * 100}%;background:${s.color};"></div>`)
+        .join('');
+
+      // Monthly Card
+      els.monthlyRevBadge.textContent = `月營業額 HK$${fmt(monthlyRevenue)}`;
+      els.resMonthlyNet.textContent = `${monthlyNetProfit < 0 ? '-' : ''}HK$${fmt(Math.abs(monthlyNetProfit))}`;
+      els.resMonthlyNet.classList.toggle('neg', monthlyNetProfit < 0);
+      els.resMonthlySub.textContent = `月售 ${fmt(units)} 件・扣除每月固定開支 HK$${fmt(fixedMonthly)} 後`;
+
+      // Sync to Save Goal Calculator
+      const monthlySaveSuggestion = monthlyNetProfit > 500 ? Math.round(monthlyNetProfit) : 5000;
+      els.syncProfitGoalLink.href = `../?goal=${encodeURIComponent('網店賺取第一桶金')}&target=100000&monthly=${monthlySaveSuggestion}&currency=HKD`;
+
+      const shareUrl = window.location.origin + window.location.pathname;
+      latestCopyText = [
+        `🛍️ 香港網店定價與利潤分析（售價 HK$${fmt(price)}）`,
+        `━━━━━━━━━━━━━━`,
+        `💰 每單淨利潤：${unitNetProfit < 0 ? '-' : ''}HK$${fmtDec(Math.abs(unitNetProfit))}（淨利率 ${netMarginPct.toFixed(1)}%）`,
+        `📊 保本 ROAS：${isFinite(breakevenRoas) ? breakevenRoas.toFixed(2) + 'x' : '無法保本'}｜每單廣告上限：HK$${fmtDec(Math.max(0, preAdProfit))}`,
+        `📦 成本明細：入貨物流 HK$${fmtDec(productLogistics)}｜手續費 HK$${fmtDec(paymentFee)}｜損耗 HK$${fmtDec(returnLoss)}｜廣告 HK$${fmtDec(adCpa)}`,
+        `📈 月售 ${fmt(units)} 件預計月賺：${monthlyNetProfit < 0 ? '-' : ''}HK$${fmt(Math.abs(monthlyNetProfit))}（損益平衡：${isFinite(breakevenUnits) ? fmt(breakevenUnits) + ' 件' : '無法回本'}）`,
+        `免費網店利潤計算器 👉 ${shareUrl}`
+      ].join('\n');
+    }
+
+    els.channelPreset.addEventListener('change', () => {
+      const val = els.channelPreset.value;
+      if (CHANNEL_RATES[val]) {
+        els.feePct.value = CHANNEL_RATES[val].pct;
+        els.feeFixed.value = CHANNEL_RATES[val].fixed;
+      }
+      recalculate();
+    });
+
+    ['feePct', 'feeFixed'].forEach(id => {
+      els[id].addEventListener('input', () => {
+        els.channelPreset.value = 'custom';
+        recalculate();
+      });
+    });
+
+    ['sellPrice', 'unitCost', 'inboundShip', 'packaging', 'localShip', 'adCpa', 'returnRate', 'monthlyUnits', 'fixedCost'].forEach(id => {
+      els[id].addEventListener('input', recalculate);
+    });
+
+    els.copyResultBtn.onclick = async () => {
+      if (!latestCopyText) return;
+      try {
+        await navigator.clipboard.writeText(latestCopyText);
+        els.copyFeedback.textContent = '✅ 已複製網店利潤分析！可直接貼入備忘錄或 WhatsApp';
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = latestCopyText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        els.copyFeedback.textContent = '✅ 已複製網店利潤分析！可直接貼入備忘錄或 WhatsApp';
+      }
+      setTimeout(() => { els.copyFeedback.textContent = ''; }, 4000);
+    };
+
+    renderPresets();
+    recalculate();
+  </script>
+</body>
+</html>

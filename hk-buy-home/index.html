@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港買樓全成本計算器（2026最新印花稅・按揭月供・入場費）｜今天存了沒</title>
+  <meta name="description" content="2026最新香港買樓計算機！輸入樓價與按揭成數，一秒計清首期、從價印花稅（400萬或以下$100）、按揭保險費、代理佣金、律師費、每月供款及 50% DSR 最低月入要求。" />
+  <meta property="og:title" content="香港買樓全成本計算器（2026最新印花稅・首期・月供）" />
+  <meta property="og:description" content="唔止計首期同月供，一次過計清2026最新印花稅、按揭保費、佣金、律師費及入息要求，買樓上車零遺漏！" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23fbbf24'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-size='22' font-weight='800' fill='%230f766e' font-family='sans-serif'%3E%24%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <style>
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toggle-sub {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .mip-panel {
+      display: none;
+    }
+
+    .mip-panel.show {
+      display: block;
+    }
+
+    .cost-bar-wrap {
+      margin-bottom: 14px;
+    }
+
+    .cost-bar {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .cost-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .cost-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .sync-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sync-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .sync-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "香港買樓全成本計算器（2026最新印花稅）",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" },
+    "inLanguage": "zh-Hant-HK"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2026年香港買樓從價印花稅（AVD）點樣計？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "根據香港政府最新住宅物業從價印花稅第2標準稅率，樓價400萬港元或以下劃一徵收100元印花稅；400萬以上按累進稅階及邊際寬減計算，介乎1.5%至4.25%；2026年2月26日起1億元以上住宅物業最高稅率為6.5%。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "香港買樓最高可以做幾成按揭？需要壓力測試嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "自2024年10月起，所有住宅物業基本按揭成數上限統一為70%（無須按揭保險），供款與入息比率（DSR）上限為50%，壓力測試已暫停。如申請按揭保險（MIP），1,000萬或以下自住物業最高可借90%，1,000萬至1,500萬最高可借80%（貸款上限900萬起漸進）。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-tool-id="hk-buy-home" data-root="../" data-footer-note="印花稅採用香港政府 2026 年 2 月 26 日起生效之住宅從價印花稅（第2標準）稅率；按揭保費及雜費為市場常見參考估算，實際以銀行及律師樓報價為準。">
+  <div id="site-nav"></div>
+
+  <div class="container">
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="page-title-wrap">
+        <h1>🏠 香港買樓全成本計算器</h1>
+        <p class="page-sub">一次計清首期、2026最新印花稅、按揭保費、代理佣金、律師費、月供及入息要求</p>
+        <div class="meta-pill-row">
+          <span class="meta-pill">✅ 已更新 2026 印花稅（400萬或以下 $100）</span>
+          <span class="meta-pill">🏦 70% 基本按揭 / 最高 9 成按保</span>
+          <span class="meta-pill">🔒 100% 本地試算</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Presets -->
+    <div class="presets-wrap">
+      <div class="presets-label">✨ 一鍵套用香港常見買樓情境：</div>
+      <div id="presets" class="presets"></div>
+    </div>
+
+    <!-- Main Grid -->
+    <main class="grid">
+      <!-- Left: Inputs -->
+      <section class="card">
+        <div class="section-title">
+          <span>1. 物業與按揭設定</span>
+          <span id="ltvStatusBadge" class="status-pill">9成按揭（需按保）</span>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="propertyPrice">物業樓價（HK$）</label>
+            <span id="priceWanBadge" class="val-badge">400 萬</span>
+          </div>
+          <input id="propertyPrice" type="number" min="500000" max="200000000" step="100000" value="4000000" />
+          <div class="field-hint">支援二手私樓、一手新盤及居屋試算（樓價 400 萬或以下印花稅只需 $100）</div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="ltvRatio">按揭成數（LTV）</label>
+            <span id="ltvBadge" class="val-badge">90%（首期 10%）</span>
+          </div>
+          <input id="ltvRatio" type="range" min="10" max="90" step="5" value="90" />
+          <div class="range-ticks">
+            <span>50%</span>
+            <span>70% 免按保上限</span>
+            <span>80%</span>
+            <span>90% 最高按保</span>
+          </div>
+        </div>
+
+        <div id="ltvWarning" class="notice-box" style="display: none;">
+          <strong>⚠️ 超出按揭保險上限提示</strong>
+          <span id="ltvWarningText"></span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="label-row">
+              <label for="interestRate">按揭年利率（%）</label>
+              <span id="rateBadge" class="val-badge">3.50%</span>
+            </div>
+            <input id="interestRate" type="number" min="0.5" max="10" step="0.05" value="3.5" />
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="loanYears">還款年期（年）</label>
+              <span id="yearsBadge" class="val-badge">30 年</span>
+            </div>
+            <input id="loanYears" type="number" min="5" max="30" step="1" value="30" />
+          </div>
+        </div>
+
+        <div id="mipPanel" class="mip-panel">
+          <label class="toggle-row" for="financeMip">
+            <span>
+              按揭保費加借入按揭貸款
+              <span class="toggle-sub">香港大部分上車買家做法，減少即時現金支出（已按常見 65 折保費估算）</span>
+            </span>
+            <input id="financeMip" type="checkbox" checked />
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-title">
+          <span>2. 雜費與裝修預算</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="label-row">
+              <label for="commissionRate">代理佣金（%）</label>
+              <span id="commissionBadge" class="val-badge">1.0%</span>
+            </div>
+            <input id="commissionRate" type="number" min="0" max="3" step="0.5" value="1" />
+            <div class="field-hint">二手樓一般 1%；一手新盤可設 0%</div>
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="legalFee">律師費及雜費（HK$）</label>
+            </div>
+            <input id="legalFee" type="number" min="0" step="1000" value="12000" />
+            <div class="field-hint">一般約 $10,000 – $15,000</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="renoBudget">裝修、傢俬及家電預算（HK$）</label>
+            <span id="renoBadge" class="val-badge">HK$150,000</span>
+          </div>
+          <input id="renoBudget" type="number" min="0" step="10000" value="150000" />
+          <div class="field-hint">如只想計「純買樓上車入場費」，將此欄設為 0 即可</div>
+        </div>
+      </section>
+
+      <!-- Right: Results -->
+      <section class="result-col">
+        <div class="card">
+          <div class="hero-box">
+            <div class="hero-label">總計需要準備入場現金（連裝修）</div>
+            <div id="resTotalCash" class="hero-big">HK$--</div>
+            <div id="resPureBuyCash" class="hero-sub">純買樓入場費（未計裝修）：HK$--</div>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-stat">
+              <div class="mini-label">每月按揭供款</div>
+              <div id="resMonthlyPay" class="mini-val">--</div>
+              <div id="resMonthlyNote" class="mini-sub">30年期・3.50%</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-label">最低月入要求（DSR 50%）</div>
+              <div id="resMinIncome" class="mini-val">--</div>
+              <div class="mini-sub">壓測已暫停・不計其他債務</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-label">總按揭貸款額</div>
+              <div id="resTotalLoan" class="mini-val">--</div>
+              <div id="resLoanNote" class="mini-sub">含加借按揭保費</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-label">全期總利息支出</div>
+              <div id="resTotalInterest" class="mini-val">--</div>
+              <div id="resTotalRepay" class="mini-sub">總還款 --</div>
+            </div>
+          </div>
+
+          <!-- Visual Breakdown Bar -->
+          <div class="cost-bar-wrap">
+            <div id="costBar" class="cost-bar" aria-label="入場現金比例圖"></div>
+            <div class="cost-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#0f766e;"></span>首期</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span>印花稅</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#3b82f6;"></span>佣金及律師費</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#8b5cf6;"></span>裝修預算</span>
+            </div>
+          </div>
+
+          <!-- Itemized Breakdown -->
+          <div class="breakdown-list">
+            <div class="breakdown-row">
+              <div class="breakdown-name">
+                <span>樓價首期</span>
+                <span id="bdDownNote" class="breakdown-note">10%</span>
+              </div>
+              <span id="bdDown" class="breakdown-val">--</span>
+            </div>
+            <div class="breakdown-row">
+              <div class="breakdown-name">
+                <span>從價印花稅（AVD）</span>
+                <span id="bdStampNote" class="breakdown-note">2026 第2標準稅率</span>
+              </div>
+              <span id="bdStamp" class="breakdown-val">--</span>
+            </div>
+            <div class="breakdown-row">
+              <div class="breakdown-name">
+                <span>地產代理佣金</span>
+                <span id="bdCommNote" class="breakdown-note">1%</span>
+              </div>
+              <span id="bdComm" class="breakdown-val">--</span>
+            </div>
+            <div class="breakdown-row">
+              <div class="breakdown-name">
+                <span>律師費及雜費</span>
+                <span class="breakdown-note">樓契、按揭契及查冊</span>
+              </div>
+              <span id="bdLegal" class="breakdown-val">--</span>
+            </div>
+            <div class="breakdown-row" id="bdMipRow">
+              <div class="breakdown-name">
+                <span>按揭保險費（估算）</span>
+                <span id="bdMipNote" class="breakdown-note">已加借入按揭（免即付現金）</span>
+              </div>
+              <span id="bdMip" class="breakdown-val">--</span>
+            </div>
+            <div class="breakdown-row">
+              <div class="breakdown-name">
+                <span>裝修、傢俬及家電</span>
+                <span class="breakdown-note">自訂預算</span>
+              </div>
+              <span id="bdReno" class="breakdown-val">--</span>
+            </div>
+            <div class="breakdown-row total">
+              <span>合計即時需要現金</span>
+              <span id="bdTotal" class="breakdown-val">--</span>
+            </div>
+          </div>
+
+          <button type="button" id="copyResultBtn" class="btn-primary">
+            📋 複製買樓成本明細（貼 WhatsApp / 備忘錄）
+          </button>
+          <div id="copyFeedback" class="feedback"></div>
+        </div>
+
+        <!-- Cross-Tool Sync Card -->
+        <div class="sync-card">
+          <div class="sync-title">🎯 未儲夠入場費？一鍵計出幾時儲到！</div>
+          <p class="sync-desc">
+            將今次計出嘅總入場現金直接帶入「存錢目標倒數計算機」，睇下每月儲幾多可以最快上車。
+          </p>
+          <a id="syncToGoalLink" href="../" class="btn-secondary">
+            🚀 帶入場費去計算儲錢達標日 →
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Tool Hub Directory -->
+    <div id="site-tool-hub"></div>
+
+    <!-- SEO FAQ Section -->
+    <section class="seo-section" aria-label="香港買樓常見問題">
+      <h2>❓ 香港買樓成本 ＆ 2026 印花稅常見問題</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>2026 年香港買樓從價印花稅（AVD）最新稅率係點？</summary>
+          <div class="faq-body">
+            香港已全面撤辣，不論首置、換樓或非永久居民買入住宅物業，均按劃一的「第 2 標準稅率」繳付從價印花稅：<strong>樓價 400 萬或以下只需 $100</strong>；400 萬至 450 萬最高 1.5%；450 萬至 600 萬最高 2.25%；600 萬至 900 萬最高 3%；900 萬至 2,000 萬最高 3.75%；2,000 萬至 1 億元最高 4.25%；自 2026 年 2 月 26 日起，超過 1 億元的豪宅住宅稅率上調至最高 6.5%（附邊際寬減）。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>基本按揭成數（70%）同按揭保險（9成／8成）有咩分別？</summary>
+          <div class="faq-body">
+            自 2024 年 10 月起，所有住宅物業不論樓價均可向銀行申請最高 <strong>70% 基本按揭</strong>（免付按揭保費）。如果想借超過 7 成減少首期，合資格自住買家可申請按揭保險計劃（MIP）：<strong>1,000 萬或以下最高借 90%</strong>；1,000 萬至 1,125 萬最高借 80%–90%（貸款上限 900 萬）；1,125 萬至 1,500 萬最高借 80%；1,500 萬至 1,715 萬最高借 70%–80%（貸款上限 1,200 萬）。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>而家申請按揭仲需要過「壓力測試」嗎？月入要幾多先夠？</summary>
+          <div class="faq-body">
+            金管局已暫停物業按揭利率壓力測試，目前統一以<strong>供款與入息比率（DSR）上限 50%</strong> 作審批基準。換言之，在沒有其他私人貸款、車貸或卡數的情況下，你的每月入息最少需要為每月按揭供款的 2 倍。
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>買二手樓同一手新盤嘅雜費有咩唔同？</summary>
+          <div class="faq-body">
+            買二手樓一般需向地產代理支付樓價 1% 作佣金，並要預留較多裝修及維修費；買一手新盤則通常免買家代理佣金（可將本計算器的「代理佣金」設為 0%），但交樓後仍需預留管理費按金、水電按金及添置傢俬電器費用。
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script src="../assets/tools-registry.js"></script>
+  <script src="../assets/site-shell.js"></script>
+  <script>
+    const PRESETS = [
+      { label: '400萬上車盤（$100稅・9成）', price: 4000000, ltv: 90, rate: 3.5, years: 30, comm: 1, legal: 12000, reno: 150000 },
+      { label: '600萬市區兩房（9成）', price: 6000000, ltv: 90, rate: 3.5, years: 30, comm: 1, legal: 12000, reno: 200000 },
+      { label: '800萬屋苑兩房（8成）', price: 8000000, ltv: 80, rate: 3.5, years: 30, comm: 1, legal: 14000, reno: 250000 },
+      { label: '1,200萬換樓三房（8成）', price: 12000000, ltv: 80, rate: 3.5, years: 30, comm: 1, legal: 16000, reno: 350000 }
+    ];
+
+    const els = {
+      presets: document.getElementById('presets'),
+      propertyPrice: document.getElementById('propertyPrice'),
+      priceWanBadge: document.getElementById('priceWanBadge'),
+      ltvRatio: document.getElementById('ltvRatio'),
+      ltvBadge: document.getElementById('ltvBadge'),
+      ltvStatusBadge: document.getElementById('ltvStatusBadge'),
+      ltvWarning: document.getElementById('ltvWarning'),
+      ltvWarningText: document.getElementById('ltvWarningText'),
+      interestRate: document.getElementById('interestRate'),
+      rateBadge: document.getElementById('rateBadge'),
+      loanYears: document.getElementById('loanYears'),
+      yearsBadge: document.getElementById('yearsBadge'),
+      mipPanel: document.getElementById('mipPanel'),
+      financeMip: document.getElementById('financeMip'),
+      commissionRate: document.getElementById('commissionRate'),
+      commissionBadge: document.getElementById('commissionBadge'),
+      legalFee: document.getElementById('legalFee'),
+      renoBudget: document.getElementById('renoBudget'),
+      renoBadge: document.getElementById('renoBadge'),
+      resTotalCash: document.getElementById('resTotalCash'),
+      resPureBuyCash: document.getElementById('resPureBuyCash'),
+      resMonthlyPay: document.getElementById('resMonthlyPay'),
+      resMonthlyNote: document.getElementById('resMonthlyNote'),
+      resMinIncome: document.getElementById('resMinIncome'),
+      resTotalLoan: document.getElementById('resTotalLoan'),
+      resLoanNote: document.getElementById('resLoanNote'),
+      resTotalInterest: document.getElementById('resTotalInterest'),
+      resTotalRepay: document.getElementById('resTotalRepay'),
+      costBar: document.getElementById('costBar'),
+      bdDown: document.getElementById('bdDown'),
+      bdDownNote: document.getElementById('bdDownNote'),
+      bdStamp: document.getElementById('bdStamp'),
+      bdStampNote: document.getElementById('bdStampNote'),
+      bdComm: document.getElementById('bdComm'),
+      bdCommNote: document.getElementById('bdCommNote'),
+      bdLegal: document.getElementById('bdLegal'),
+      bdMipRow: document.getElementById('bdMipRow'),
+      bdMip: document.getElementById('bdMip'),
+      bdMipNote: document.getElementById('bdMipNote'),
+      bdReno: document.getElementById('bdReno'),
+      bdTotal: document.getElementById('bdTotal'),
+      copyResultBtn: document.getElementById('copyResultBtn'),
+      copyFeedback: document.getElementById('copyFeedback'),
+      syncToGoalLink: document.getElementById('syncToGoalLink')
+    };
+
+    let latestCopyText = '';
+
+    function fmt(n) {
+      return Math.round(n).toLocaleString('en-US');
+    }
+
+    /**
+     * 2026年2月26日起生效：香港住宅物業從價印花稅（第1標準第1部及第2標準）
+     * 不足 $1 進位至 $1（依稅務局 IRSD123(C) 規定）
+     */
+    function calcHKStampDuty2026(price) {
+      if (price <= 0) return { tax: 0, note: '請輸入樓價' };
+      if (price <= 4000000) return { tax: 100, note: '400萬或以下劃一 $100' };
+      if (price <= 4323780) return { tax: Math.ceil(100 + (price - 4000000) * 0.2), note: '$100 + 超出400萬之20%' };
+      if (price <= 4500000) return { tax: Math.ceil(price * 0.015), note: '樓價 1.5%' };
+      if (price <= 4935480) return { tax: Math.ceil(67500 + (price - 4500000) * 0.1), note: '$67,500 + 超出450萬之10%' };
+      if (price <= 6000000) return { tax: Math.ceil(price * 0.0225), note: '樓價 2.25%' };
+      if (price <= 6642860) return { tax: Math.ceil(135000 + (price - 6000000) * 0.1), note: '$135,000 + 超出600萬之10%' };
+      if (price <= 9000000) return { tax: Math.ceil(price * 0.03), note: '樓價 3.0%' };
+      if (price <= 10080000) return { tax: Math.ceil(270000 + (price - 9000000) * 0.1), note: '$270,000 + 超出900萬之10%' };
+      if (price <= 20000000) return { tax: Math.ceil(price * 0.0375), note: '樓價 3.75%' };
+      if (price <= 21739120) return { tax: Math.ceil(750000 + (price - 20000000) * 0.1), note: '$750,000 + 超出2,000萬之10%' };
+      if (price <= 100000000) return { tax: Math.ceil(price * 0.0425), note: '樓價 4.25%' };
+      if (price <= 109574470) return { tax: Math.ceil(4250000 + (price - 100000000) * 0.3), note: '$425萬 + 超出1億之30%' };
+      return { tax: Math.ceil(price * 0.065), note: '1億以上住宅 6.5%' };
+    }
+
+    /**
+     * 按 HKMA / HKMC 現正規則計算最高可借成數及貸款上限
+     */
+    function getMaxEligibleLtv(price) {
+      if (price <= 10000000) return { maxLtv: 90, note: '1,000萬或以下經按保最高借 90%' };
+      if (price <= 11250000) {
+        const capPct = Math.floor((9000000 / price) * 1000) / 10;
+        return { maxLtv: capPct, note: `1,000萬–1,125萬按保貸款上限 900萬（約 ${capPct}%）` };
+      }
+      if (price <= 15000000) return { maxLtv: 80, note: '1,125萬–1,500萬經按保最高借 80%' };
+      if (price <= 17150000) {
+        const capPct = Math.floor((12000000 / price) * 1000) / 10;
+        return { maxLtv: capPct, note: `1,500萬–1,715萬按保貸款上限 1,200萬（約 ${capPct}%）` };
+      }
+      return { maxLtv: 70, note: '1,715萬以上物業最高基本按揭為 70%' };
+    }
+
+    /**
+     * 按揭保險費參考估算（一次付清・以常見約 65 折後估算費率）
+     */
+    function estimateMipPremium(baseLoan, ltv, years) {
+      if (ltv <= 70) return { fee: 0, ratePct: 0 };
+      // 30 年期折後近似費率參考（視乎成數及樓價）
+      let baseRate30 = 0;
+      if (ltv <= 75) baseRate30 = 0.0085;       // ~0.85%
+      else if (ltv <= 80) baseRate30 = 0.0140;  // ~1.40%
+      else if (ltv <= 85) baseRate30 = 0.0215;  // ~2.15%
+      else baseRate30 = 0.0300;                 // ~3.00% (9成)
+
+      const yearFactor = years <= 15 ? 0.8 : (years <= 20 ? 0.88 : (years <= 25 ? 0.94 : 1));
+      const rate = baseRate30 * yearFactor;
+      return { fee: Math.round(baseLoan * rate), ratePct: (rate * 100).toFixed(2) };
+    }
+
+    function calcMonthlyPayment(principal, annualRatePct, years) {
+      if (principal <= 0) return 0;
+      const n = years * 12;
+      const r = annualRatePct / 100 / 12;
+      if (r === 0) return principal / n;
+      return (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    }
+
+    function renderPresets() {
+      els.presets.innerHTML = '';
+      PRESETS.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset-btn';
+        btn.textContent = p.label;
+        btn.onclick = () => {
+          els.propertyPrice.value = p.price;
+          els.ltvRatio.value = p.ltv;
+          els.interestRate.value = p.rate;
+          els.loanYears.value = p.years;
+          els.commissionRate.value = p.comm;
+          els.legalFee.value = p.legal;
+          els.renoBudget.value = p.reno;
+          recalculate();
+        };
+        els.presets.appendChild(btn);
+      });
+    }
+
+    function recalculate() {
+      const price = Math.max(0, Number(els.propertyPrice.value) || 0);
+      const ltv = Math.min(90, Math.max(10, Number(els.ltvRatio.value) || 70));
+      const rate = Math.max(0, Number(els.interestRate.value) || 0);
+      const years = Math.min(30, Math.max(5, Math.round(Number(els.loanYears.value) || 30)));
+      const commRate = Math.max(0, Number(els.commissionRate.value) || 0);
+      const legal = Math.max(0, Number(els.legalFee.value) || 0);
+      const reno = Math.max(0, Number(els.renoBudget.value) || 0);
+      const financeMip = els.financeMip.checked;
+
+      // Badges
+      const priceWan = price / 10000;
+      els.priceWanBadge.textContent = priceWan >= 10000
+        ? `${(priceWan / 10000).toFixed(2)} 億`
+        : `${Number(priceWan.toFixed(1)).toLocaleString('en-US')} 萬`;
+      els.ltvBadge.textContent = `${ltv}%（首期 ${100 - ltv}%）`;
+      els.rateBadge.textContent = `${rate.toFixed(2)}%`;
+      els.yearsBadge.textContent = `${years} 年`;
+      els.commissionBadge.textContent = `${commRate.toFixed(1)}%`;
+      els.renoBadge.textContent = `HK$${fmt(reno)}`;
+
+      // LTV Eligibility check
+      const elig = getMaxEligibleLtv(price);
+      if (ltv > elig.maxLtv) {
+        els.ltvWarning.style.display = 'block';
+        els.ltvWarningText.textContent = `目前設定 ${ltv}% 成數高於上限（${elig.note}），請調低按揭成數以貼近銀行實際批核。`;
+        els.ltvStatusBadge.textContent = '超出成數上限';
+        els.ltvStatusBadge.className = 'status-pill warn';
+      } else {
+        els.ltvWarning.style.display = 'none';
+        if (ltv > 70) {
+          els.ltvStatusBadge.textContent = `${ltv / 10}成按揭（需按保）`;
+          els.ltvStatusBadge.className = 'status-pill warn';
+        } else {
+          els.ltvStatusBadge.textContent = `${ltv / 10}成按揭（免按保）`;
+          els.ltvStatusBadge.className = 'status-pill';
+        }
+      }
+
+      // MIP visibility
+      const needMip = ltv > 70;
+      els.mipPanel.classList.toggle('show', needMip);
+
+      // Core calculations
+      const baseLoan = Math.round(price * (ltv / 100));
+      const downPayment = price - baseLoan;
+      const stamp = calcHKStampDuty2026(price);
+      const commission = Math.round(price * (commRate / 100));
+      const mip = estimateMipPremium(baseLoan, ltv, years);
+
+      const totalLoan = needMip && financeMip ? baseLoan + mip.fee : baseLoan;
+      const mipUpfrontCash = needMip && !financeMip ? mip.fee : 0;
+
+      const pureBuyCash = downPayment + stamp.tax + commission + legal + mipUpfrontCash;
+      const totalCash = pureBuyCash + reno;
+
+      const monthlyPay = calcMonthlyPayment(totalLoan, rate, years);
+      const totalRepay = monthlyPay * years * 12;
+      const totalInterest = Math.max(0, totalRepay - totalLoan);
+      const minMonthlyIncome = monthlyPay * 2; // DSR 50%
+
+      // Update Hero & Mini stats
+      els.resTotalCash.textContent = `HK$${fmt(totalCash)}`;
+      els.resPureBuyCash.textContent = `純買樓入場費（未計裝修）：HK$${fmt(pureBuyCash)}`;
+      els.resMonthlyPay.textContent = `HK$${fmt(monthlyPay)}`;
+      els.resMonthlyNote.textContent = `${years}年期・${rate.toFixed(2)}%`;
+      els.resMinIncome.textContent = `HK$${fmt(minMonthlyIncome)}`;
+      els.resTotalLoan.textContent = `HK$${fmt(totalLoan)}`;
+      els.resLoanNote.textContent = needMip && financeMip ? `含加借按保 HK$${fmt(mip.fee)}` : `樓價 ${ltv}%`;
+      els.resTotalInterest.textContent = `HK$${fmt(totalInterest)}`;
+      els.resTotalRepay.textContent = `總還款 HK$${fmt(totalRepay)}`;
+
+      // Update Breakdown
+      els.bdDown.textContent = `HK$${fmt(downPayment)}`;
+      els.bdDownNote.textContent = `樓價 ${100 - ltv}%`;
+      els.bdStamp.textContent = `HK$${fmt(stamp.tax)}`;
+      els.bdStampNote.textContent = stamp.note;
+      els.bdComm.textContent = `HK$${fmt(commission)}`;
+      els.bdCommNote.textContent = commRate === 0 ? '免佣（一手新盤）' : `樓價 ${commRate}%`;
+      els.bdLegal.textContent = `HK$${fmt(legal)}`;
+
+      if (needMip) {
+        els.bdMipRow.style.display = 'flex';
+        els.bdMip.textContent = financeMip ? `HK$${fmt(mip.fee)}（加借）` : `HK$${fmt(mip.fee)}`;
+        els.bdMipNote.textContent = financeMip
+          ? `約貸款額 ${mip.ratePct}%，已併入月供（不計入即時現金）`
+          : `約貸款額 ${mip.ratePct}%，一次過現金支付`;
+      } else {
+        els.bdMipRow.style.display = 'none';
+      }
+
+      els.bdReno.textContent = `HK$${fmt(reno)}`;
+      els.bdTotal.textContent = `HK$${fmt(totalCash)}`;
+
+      // Visual Cost Bar
+      const denom = Math.max(1, totalCash);
+      const segs = [
+        { val: downPayment, color: '#0f766e' },
+        { val: stamp.tax, color: '#f59e0b' },
+        { val: commission + legal + mipUpfrontCash, color: '#3b82f6' },
+        { val: reno, color: '#8b5cf6' }
+      ];
+      els.costBar.innerHTML = segs
+        .filter(s => s.val > 0)
+        .map(s => `<div class="cost-seg" style="width:${(s.val / denom) * 100}%;background:${s.color};"></div>`)
+        .join('');
+
+      // Cross-tool link to Save Goal Calculator
+      const goalLabel = encodeURIComponent(`買樓入場費(${els.priceWanBadge.textContent}盤)`);
+      els.syncToGoalLink.href = `../?goal=${goalLabel}&target=${Math.round(totalCash)}&currency=HKD`;
+
+      // Copy text
+      const shareUrl = window.location.origin + window.location.pathname;
+      latestCopyText = [
+        `🏠 香港買樓全成本試算（樓價 HK$${fmt(price)}｜${ltv}%按揭・${years}年・${rate.toFixed(2)}%）`,
+        `━━━━━━━━━━━━━━`,
+        `💰 總入場現金（連裝修）：HK$${fmt(totalCash)}`,
+        `   • 首期 (${100 - ltv}%)：HK$${fmt(downPayment)}`,
+        `   • 從價印花稅：HK$${fmt(stamp.tax)} (${stamp.note})`,
+        `   • 代理佣金 (${commRate}%)：HK$${fmt(commission)}`,
+        `   • 律師費雜費：HK$${fmt(legal)}`,
+        needMip ? `   • 按揭保費估算：HK$${fmt(mip.fee)}${financeMip ? '（已加借入按揭）' : '（現金支付）'}` : null,
+        `   • 裝修家電預算：HK$${fmt(reno)}`,
+        `📅 每月供款：HK$${fmt(monthlyPay)}（DSR 50% 最低月入：HK$${fmt(minMonthlyIncome)}）`,
+        `免費試算工具 👉 ${shareUrl}`
+      ].filter(Boolean).join('\n');
+    }
+
+    ['propertyPrice', 'ltvRatio', 'interestRate', 'loanYears', 'commissionRate', 'legalFee', 'renoBudget'].forEach(id => {
+      els[id].addEventListener('input', recalculate);
+    });
+    els.financeMip.addEventListener('change', recalculate);
+
+    els.copyResultBtn.onclick = async () => {
+      if (!latestCopyText) return;
+      try {
+        await navigator.clipboard.writeText(latestCopyText);
+        els.copyFeedback.textContent = '✅ 已複製買樓成本明細！可直接貼入 WhatsApp 或備忘錄';
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = latestCopyText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        els.copyFeedback.textContent = '✅ 已複製買樓成本明細！可直接貼入 WhatsApp 或備忘錄';
+      }
+      setTimeout(() => { els.copyFeedback.textContent = ''; }, 4000);
+    };
+
+    renderPresets();
+    recalculate();
+  </script>
+</body>
+</html>
