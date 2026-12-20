@@ -279,6 +279,9 @@
             <div id="resPureBuyCash" class="hero-sub">純買樓入場費（未計裝修）：HK$0</div>
           </div>
 
+          <!-- Interactive Full-Term Expenditure Donut Chart -->
+          <div id="mortgageDonutHost"></div>
+
           <div class="mini-grid">
             <div class="mini-stat">
               <div class="mini-label">每月按揭供款</div>
@@ -383,6 +386,35 @@
         </div>
       </section>
     </main>
+
+    <!-- Interactive Mortgage Amortization Schedule Table -->
+    <section class="card schedule-card reveal-on-scroll" aria-label="按揭供款攤還表">
+      <div class="schedule-head">
+        <div>
+          <h2 class="section-title" style="margin-bottom: 4px;">按揭供款本息攤還表</h2>
+          <p class="field-hint" style="margin-top: 0;">清楚對比每期供款中「利息支出」與「償還本金」比例及剩餘貸款額</p>
+        </div>
+        <div class="seg-bar" role="group" aria-label="切換供款表檢視模式">
+          <button type="button" data-sched="monthly" class="seg-btn sched-mode-btn active">首 12 期每月明細</button>
+          <button type="button" data-sched="yearly" class="seg-btn sched-mode-btn">全期逐年供款表</button>
+        </div>
+      </div>
+      <div class="schedule-table-wrap">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th id="schedColPeriod">期數</th>
+              <th id="schedColPay">每期供款</th>
+              <th>利息支出</th>
+              <th>償還本金</th>
+              <th class="schedule-bar-cell">本金 vs 利息</th>
+              <th>剩餘貸款</th>
+            </tr>
+          </thead>
+          <tbody id="amortTableBody"></tbody>
+        </table>
+      </div>
+    </section>
 
     <!-- Shared Photographic Tool Bento Showcase -->
     <div id="site-tool-hub"></div>
@@ -654,6 +686,28 @@
         .map(s => `<div class="cost-seg" style="width:${(s.val / denom) * 100}%;background:${s.color};"></div>`)
         .join('');
 
+      // Render Full-Term Expenditure Donut Chart
+      const otherFees = stamp.tax + commission + legal + mipUpfrontCash + reno;
+      const fullLifeTotal = downPayment + totalLoan + totalInterest + otherFees;
+      if (window.renderDonutChart) {
+        window.renderDonutChart(document.getElementById('mortgageDonutHost'), {
+          title: '全期置業總支出結構',
+          meta: `全期總支出 HK$${fmt(fullLifeTotal)}`,
+          centerLabel: '每月供款',
+          centerValue: `HK$${fmt(monthlyPay)}`,
+          centerSub: `${years}年期 · ${rate.toFixed(2)}%`,
+          segments: [
+            { label: '首期', value: downPayment, color: '#1d5b52' },
+            { label: '總貸款本金', value: totalLoan, color: '#3d6b82' },
+            { label: '全期按揭利息', value: Math.round(totalInterest), color: '#d48b29' },
+            { label: '印花稅及雜費裝修', value: otherFees, color: '#7a6a58' }
+          ]
+        });
+      }
+
+      // Render Amortization Schedule Table
+      renderAmortizationTable(totalLoan, rate, years, monthlyPay);
+
       const goalLabel = encodeURIComponent(`買樓入場費(${els.priceWanBadge.textContent}盤)`);
       els.syncToGoalLink.href = `../?goal=${goalLabel}&target=${Math.round(totalCash)}&currency=HKD`;
 
@@ -671,6 +725,93 @@
         `免費試算工具：${shareUrl}`
       ].filter(Boolean).join('\n');
     }
+
+    let activeSchedMode = 'monthly';
+
+    function renderAmortizationTable(principal, annualRatePct, years, monthlyPay) {
+      const tbody = document.getElementById('amortTableBody');
+      const colPeriod = document.getElementById('schedColPeriod');
+      const colPay = document.getElementById('schedColPay');
+      if (!tbody) return;
+
+      colPeriod.textContent = activeSchedMode === 'monthly' ? '期數（首年）' : '年份';
+      colPay.textContent = activeSchedMode === 'monthly' ? '每期供款' : '全年供款';
+
+      if (principal <= 0 || monthlyPay <= 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">請輸入有效樓價與按揭設定</td></tr>';
+        return;
+      }
+
+      const r = annualRatePct / 100 / 12;
+      const totalMonths = years * 12;
+      let bal = principal;
+      const rows = [];
+
+      if (activeSchedMode === 'monthly') {
+        const limit = Math.min(12, totalMonths);
+        for (let m = 1; m <= limit; m++) {
+          const intM = bal * r;
+          const prinM = Math.min(bal, Math.max(0, monthlyPay - intM));
+          bal = Math.max(0, bal - prinM);
+          const payM = intM + prinM;
+          const prinPct = payM > 0 ? (prinM / payM) * 100 : 0;
+          rows.push({
+            label: `第 ${m} 期`,
+            pay: payM,
+            interest: intM,
+            prin: prinM,
+            prinPct,
+            bal
+          });
+        }
+      } else {
+        for (let y = 1; y <= years; y++) {
+          let yPay = 0, yInt = 0, yPrin = 0;
+          for (let m = 1; m <= 12; m++) {
+            if (bal <= 0) break;
+            const intM = bal * r;
+            const prinM = Math.min(bal, Math.max(0, monthlyPay - intM));
+            bal = Math.max(0, bal - prinM);
+            yInt += intM;
+            yPrin += prinM;
+            yPay += intM + prinM;
+          }
+          const prinPct = yPay > 0 ? (yPrin / yPay) * 100 : 0;
+          rows.push({
+            label: `第 ${y} 年`,
+            pay: yPay,
+            interest: yInt,
+            prin: yPrin,
+            prinPct,
+            bal
+          });
+        }
+      }
+
+      tbody.innerHTML = rows.map(row => `
+        <tr>
+          <td>${row.label}</td>
+          <td>HK$${fmt(row.pay)}</td>
+          <td style="color:#8a5a19;">HK$${fmt(row.interest)}</td>
+          <td style="color:#1d5b52;font-weight:600;">HK$${fmt(row.prin)}</td>
+          <td class="schedule-bar-cell">
+            <div class="schedule-mini-bar" title="本金 ${row.prinPct.toFixed(0)}% / 利息 ${(100 - row.prinPct).toFixed(0)}%">
+              <div style="width:${row.prinPct.toFixed(1)}%;background:#1d5b52;"></div>
+              <div style="width:${(100 - row.prinPct).toFixed(1)}%;background:#d48b29;"></div>
+            </div>
+          </td>
+          <td>HK$${fmt(row.bal)}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.querySelectorAll('.sched-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeSchedMode = btn.dataset.sched;
+        document.querySelectorAll('.sched-mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+        recalculate();
+      });
+    });
 
     ['propertyPrice', 'ltvRatio', 'interestRate', 'loanYears', 'commissionRate', 'legalFee', 'renoBudget'].forEach(id => {
       els[id].addEventListener('input', recalculate);

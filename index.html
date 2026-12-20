@@ -340,6 +340,9 @@
             </div>
           </div>
 
+          <!-- Interactive Goal Funding Structure Donut Chart -->
+          <div id="saveGoalDonutHost"></div>
+
           <div class="mini-grid">
             <div class="mini-stat">
               <div class="mini-label">每月實際投入</div>
@@ -677,6 +680,46 @@
 
         const shareUrl = window.location.origin + window.location.pathname;
         latestShareText = `數簿仔 HKBookJai 儲蓄倒數｜目標：${name}（${cfg.sym}${fmt(target)}）\n目前進度 ${pct}%，平均每日儲 ${cfg.sym}${fmt(totalMonthly / 30)}，預計 ${targetDateStr} 達標。\n免費計算你的達標月份：${shareUrl}`;
+      }
+
+      if (window.renderDonutChart) {
+        let segs = [];
+        if (target > 0) {
+          if (boostedMonths === 0) {
+            segs = [{ label: '目前已存資金', value: target, color: '#1d5b52' }];
+          } else if (!isFinite(boostedMonths)) {
+            segs = [
+              { label: '目前已存資金', value: current, color: '#1d5b52' },
+              { label: '尚差目標金額', value: remain, color: '#7a6a58' }
+            ];
+          } else {
+            const r = rate / 100 / 12;
+            let simBal = current;
+            for (let i = 0; i < boostedMonths; i++) {
+              simBal = simBal * (1 + r) + totalMonthly;
+            }
+            const rawBase = baseMonthly * boostedMonths;
+            const rawBoost = boostMonthly * boostedMonths;
+            const rawInt = Math.max(0, simBal - current - rawBase - rawBoost);
+            const rawSum = Math.max(1, rawBase + rawBoost + rawInt);
+            const scale = remain / rawSum;
+            segs = [
+              { label: '目前已存本金', value: Math.min(target, current), color: '#1d5b52' },
+              { label: '未來固定儲蓄', value: Math.round(rawBase * scale), color: '#3d6b82' },
+              { label: '省錢習慣貢獻', value: Math.round(rawBoost * scale), color: '#d48b29' },
+              { label: '複息回報增長', value: Math.round(rawInt * scale), color: '#7a6a58' }
+            ];
+          }
+        }
+        window.renderDonutChart(document.getElementById('saveGoalDonutHost'), {
+          title: '目標資金來源構成',
+          meta: `目標 ${cfg.sym}${fmt(target)}`,
+          centerLabel: '目前完成度',
+          centerValue: `${pct}%`,
+          centerSub: isFinite(boostedMonths) && boostedMonths > 0 ? `${boostedMonths} 個月達標` : '',
+          formatValue: (v) => `${cfg.sym}${fmt(v)}`,
+          segments: segs
+        });
       }
     }
 
